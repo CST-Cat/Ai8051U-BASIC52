@@ -1,0 +1,16 @@
+/vendor/
+/upstream-*/
+/RECOVERY.md
+/*.log
+/ui-*
+/ai8051-start.ps1
+/flash-target.txt
+/combos.txt
+/options.txt
+/ports.txt
+**/__pycache__/
+*.pyc
+/build/*
+!/build/ai8051u-basic52.bin
+!/build/basic_final.hex
+!/build/basic_final.bin
