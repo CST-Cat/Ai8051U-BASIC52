@@ -1,0 +1,2 @@
+# Ai8051U-BASIC52
+Native MCS-51 BASIC-52 on STC Ai8051U with USB HID console
