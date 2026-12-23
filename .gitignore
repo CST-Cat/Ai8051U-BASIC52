@@ -22,3 +22,7 @@
 /ports/*/build*/
 /ports/*/out*/
 /ports/*/*acceptance.json
+
+!/build/hooks.ihx
+
+!/build/usb_bridge.map
