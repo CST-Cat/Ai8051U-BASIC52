@@ -1,0 +1,12 @@
+{
+  "version": "v1.1",
+  "wall_seconds": 8.192266,
+  "board_seconds": 8.225,
+  "relative_error_pct": 0.3996,
+  "freeze_start": 8.515,
+  "freeze_end": 8.515,
+  "freeze_pass": true,
+  "xtal": 40000000.0,
+  "core_pass": true,
+  "clock_pass": true
+}

@@ -68,6 +68,8 @@ RUN
 
 注意：旧版 EPROM/IAP 烧写及不兼容的硬件寄存器命令有意禁用，普通 BASIC 程序无需调用它们。
 
+**All four versions now have independent CLOCK/TIME repairs with real-board acceptance.** See [clock verification](CLOCK-VERIFICATION.md) for measured before/after errors, final firmware hashes, build commands and reproducible tests. Use the clock-fix builds rather than the previous original images for timekeeping.
+
 ## Native versions (real-board acceptance)
 
 | Version | Build documentation | Verified hardware |
