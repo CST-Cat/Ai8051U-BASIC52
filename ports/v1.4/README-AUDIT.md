@@ -1,0 +1,38 @@
+# MCS BASIC-52/RD2 v1.4beta4 — Ai8051U feasibility audit
+
+**Static analysis only. No Ai8051U v1.4 firmware is supplied. Do not flash the author HEX to an Ai8051U.** The current V1.2a build is not changed.
+
+## Authentic upstream
+
+Jan Waclawek's November 2006 AT89C51RD2/ED2 single-chip port, from Intel V1.1 (not a continuation of Elektor V1.3):
+- Author: http://www.efton.sk/basic/index.htm and https://www.mikrocontroller.net/topic/84917#716847
+- Original Intel HEX: http://www.efton.sk/basic/brd2.hex (28,631 bytes, SHA-256 4cd732b4167fc4335dd854ae530e1392b3a22df49d13d8a9baa5a7f4b457b809).
+- Changes: http://www.efton.sk/basic/changes_v_1_4.htm
+- Demonstrations: http://www.efton.sk/basic/examples.zip
+- Author only provides the port HEX, not v1.4 assembly text; “sources” links to the antecedent Intel BASIC. Original download is reportware; do not assume redistribution rights. Keep the original confined to this project and preserve its author/identity.
+
+Run in Windows PowerShell with Python 3.9+ (does not modify inputs, flash anything, or require a board):
+    python D:\Ai8051U-BASIC52\ports\v1.4\audit.py
+The workspace also has one audit.json output; rerunning validates all sources and prints it to stdout.
+
+For a byte-by-byte review diff, run:
+    python -B D:\Ai8051U-BASIC52\ports\v1.4\port_plan.py
+port_plan.json is the checked output: 66 independently bounded review operations, 4,118 statically reached instruction starts, and all 49 original AUXR1 switch sites confirmed after seeding the original dispatch tables. The two remaining computed dispatch points (0A76, 6D55) are not a proof of runtime coverage. The script only emits JSON and never creates an Intel HEX or executable firmware image.
+
+The diff implements the pointer-switch strategy as a reviewable transformation: before/after bytes, ACALL page checks, blocked reclaimed block entry checks, original EEPROM and boot-ROM IAP removal, and a first set of disabled hardware tokens. USB reset/startup and vector replacement are deliberately absent; this is not a firmware candidate for flashing. In particular, physical 00CB overwrites bytes of live table entries beginning 00CA and 00CC, so address producers 6D47 and 1231 must be audited along with any remaining base-zero lookups. IRQ-enabling SFR and command paths must be closed before the legacy interpreter and SDK may safely share internal RAM. Allowing XBY to write 7000-7FFF would also expose bridge state, so guard XRAM bounds in both read and write paths.
+
+## Architecture-compatible port plan (not implemented or approved for flashing)
+
+1. **Dual data pointers:** The AT89C51RD2 AUXR1 at A2 uses DPL/DPH at 82/83 for the selected logical pointer. The Ai8051U enhanced DPS E3 has a different interface; on the STC design SEL affects selected DPTR instructions, not arbitrary direct accesses to 82/83. Every executed AT89 INC A2 toggles the mapping, including line input/tokenizer/control-stack paths, so NOP or plain INC E3 is incorrect. Design: keep true hardware DPS=0; emulate a two-pointer swap using DPL/DPH and an isolated shadow. If exact Ai8051U E4/E5 independent-register behavior and no bridge usage are confirmed, that pair is the least intrusive shadow. Otherwise reserve 0x7360-0x7361 XRAM, save all scratch registers, and preserve ACC/PSW/active register bank. This permits existing USB hooks to see the expected real DPTR0.
+2. **Fixed-size rewriting:** 49 upstream INC A2 byte signatures cluster in six 2-KiB pages. Classify real executed instructions vs data first. For real instructions use same-sized ACALL to a prechecked page-local 3-byte LJMP trampoline to a common swap around 3400. Candidate pads: 03A0 (removed Atmel XRAM-probe block), 09C7 (removed Atmel EEPROM write body), 19A0 (blank), 6690 (removed native ROM-search body), 6E10 (blank). In page 1000, move the complete linear 1142-114D leaf, including its INC site 1144, to dedicated code and replace its entry by LJMP. The vacated bytes at 1145 can host the trampoline for 1614, 164E and 1652, but only after an incoming-edge audit proves the entire old leaf interior is safe. Confirm the targets are on instruction boundaries, no branch/call/possible computed entry targets the replaced middle, and no block mixes reserved data with code. The audit reports trace reachability/encountered entries, not a proof for indirect dispatch. Do not reuse the later-placed candidate pads if these conditions fail.
+3. **Port the startup:** 0391 touches UART, legacy T2CON C8 (Ai8051U P5), and AUXR 8E. Remove target-specific setup, skip P3.0 autobaud at 044F after validated host space handshake, and fit memory probe at 041F below bridge work areas. Verify the cold-start state (R3:R1/MTOP, baud-independent flags and user edits), and change foreground RETI at 0624 to RET only after separating ISR paths. Pin the known-good 1.2a USB startup/bridge and verify stack ownership and nested context across an input/output call.
+4. **Console:** orig TX 07C3 (R5), RX 0806 (A), and ready 083E (Carry). Route to the known-good HID path (not CDC, UART or an emulator) with old wrapper addresses 3100/3200/3300. Legacy software-serial and external redirect paths must be explicitly blocked; do not merely patch the final UART instructions. Original bytes at physical USB vector CB are part of the low lookup page. Save the unmodified table bytes and retarget every real lookup (including 1215/1231); then install ISR entry, consistent with verified 1.2a. No console host-script changes required by this design.
+5. **Fail closed on legacy flash, EEPROM, and unsafe SFR paths:** AT89 IAP wrapper 6A5B sets A2.5 and calls FFF0 at 6A77; remove both the action and reachability. PROG/FPROG/PGM, EEPROM DBY(>=100h), ROM editing/boot settings and clock X2 need explicit unsupported behavior in a first port. In 09C4's EEPROM routine Atmel D2/D3 are not EEPROM control on Ai8051U. Do not use callback addresses 20xx/40xx unconditionally. Origin logical ROM metadata 8000/8010 overlaps the reused USB code; decouple the ROM accessor at 6DFB from physical program flash and forbid all writes. Audit other code-space reads/machine calls before enabling these features. The base still already has its separate existing factory USB recovery path; do not modify the factory bootloader or hardware options.
+
+## Evidence/limits
+
+- Real byte ranges are 0000-199F and 6000-6E04, 10,149 initialized bytes. 6000-area code is part of the interpreter, not optional.
+- For the two pointer interfaces see Microchip AT89C51RD2 official manual section 8 https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/doc4235.pdf and Ai8051U official manual section 2.37 and DPS register description https://www.stcaimcu.com/data/download/Datasheet/AI8051U.pdf (also STC8H section 29 https://www.stcmicro.com/datasheet/STC8H-221114.pdf for precise SEL instruction semantics).
+- An assembler does not turn the released HEX into genuine v1.4 source. A real source-based port or byte-patched candidate must pass strict patch assertions, full relevant control-flow review and selected real-board interactive acceptance (banner, PRINT, LIST/RUN, line editing, disabled hardware commands, recovery), only when separately authorized. Static verification here verifies provenance, region ownership, specific signatures and conservative traversal only.
+
+See REVIEW-FLOW.md for exact computed-dispatch and IRQ/stack blockers. Run python -B verify_primitives.py here to recheck the three helper encodings via the existing ASEM-51. This assembles only three isolated primitives and removes the temporary object; it neither emits nor runs firmware.

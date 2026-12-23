@@ -41,20 +41,91 @@ def until(token,seconds):
  raise TimeoutError(repr(result))
 import threading
 stop=threading.Event()
+ready=threading.Event()
+def wait_ready():
+ while not stop.is_set():
+  if ready.wait(0.2):return True
+ return False
 def read_loop():
+ at_line_start=True
  while not stop.is_set():
   try:b=recv()
   except OSError as e:
    if not stop.is_set():print('\nUSB disconnected:',e,flush=True)
    stop.set();return
-  if b:sys.stdout.buffer.write(b);sys.stdout.buffer.flush()
+  if b:
+   sys.stdout.buffer.write(b);sys.stdout.buffer.flush()
+   for byte in b:
+    if at_line_start and byte in (ord('>'),ord('?')):ready.set()
+    at_line_start=byte in (10,13)
+def terminal_lines():
+ # ANSI bracketed paste distinguishes an entire paste from normal typing.
+ # Only submit a nonempty final line when the paste's closing marker arrives.
+ source=sys.stdin.buffer
+ output=sys.stdout.buffer
+ buf=bytearray()
+ pasted=False
+ visible=0
+ last_cr=False
+ def emit(data):
+  output.write(data);output.flush()
+ def clear_edit():
+  nonlocal visible
+  if visible:emit(b'\b \b'*visible);visible=0
+ def take_line():
+  clear_edit()
+  data=bytes(buf);buf.clear()
+  return data.decode('ascii')
+ while True:
+  ch=source.read(1)
+  if not ch:return
+  if ch==b'\x1b':
+   seq=source.read(1)
+   if seq==b'[':
+    while len(seq)<16:
+     c=source.read(1)
+     if not c:return
+     seq+=c
+     if 0x40<=c[0]<=0x7e:break
+   if seq==b'[200~':
+    pasted=True;last_cr=False
+   elif seq==b'[201~':
+    pasted=False;last_cr=False
+    if buf:yield take_line()
+   continue
+  if ch==b'\x04' and not pasted and not buf:return
+  if ch in (b'\x08',b'\x7f'):
+   if buf:
+    buf.pop()
+    if visible:emit(b'\b \b');visible-=1
+   continue
+  if ch==b'\x15' and not pasted:
+   clear_edit();buf.clear();continue
+  if ch in (b'\r',b'\n'):
+   if ch==b'\n' and last_cr:last_cr=False;continue
+   last_cr=ch==b'\r'
+   yield take_line()
+   continue
+  last_cr=False
+  if 32<=ch[0]<127:
+   buf.extend(ch)
+   if not pasted:emit(ch);visible+=1
+if '--native-editor' in sys.argv[2:]:
+ from native_basic_editor import run
+ try:
+  raise SystemExit(run(send,recv))
+ finally:
+  k.CloseHandle(h)
 t=threading.Thread(target=read_loop,daemon=True);t.start()
 try:
  send(b'\r')
+ lines=iter(terminal_lines()) if '--terminal' in sys.argv[2:] else None
  while not stop.is_set():
-  try:line=input()
-  except (EOFError,KeyboardInterrupt):break
+  try:line=next(lines) if lines is not None else input()
+  except (EOFError,KeyboardInterrupt,StopIteration):break
   if line.strip()=='.exit':break
+  if not wait_ready():break
+  ready.clear()
   data=line.encode('ascii')+b'\r'
   for i in range(0,len(data),63):send(data[i:i+63])
 finally:

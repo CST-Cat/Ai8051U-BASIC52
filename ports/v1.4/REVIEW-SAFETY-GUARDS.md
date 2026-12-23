@@ -1,0 +1,10 @@
+# Independent V1.4 β4 safety stage
+
+Run `python -B safety_guards.py` with the pinned upstream ROM and existing `port_plan.json`. This is a static review; it does not build a combined image, access the board, or flash anything. Integrate after the existing port-plan changes as `safety_guards.apply(mem, orig, patch, insert)`. The callbacks take byte strings (including expected **current** bytes). Once startup, USB and external entry edits are complete, call `safety_guards.verify(mem, orig, require_usb=True)`. The combined check assumes the inherited USB executable at 8000–A29E is byte-identical to the pinned V1.2a bridge; USB change outside that contract must be independently reviewed.
+
+- 039A startup SFR suppression and the previous 09BC/1844 EEPROM, 6683 ROM scan and 6A5B IAP blocks must exist. No AT89 FFF0 call or intentional D2 EEPROM command survives. Common IAP/EPROM and command alias paths also terminate at the BASIC error routine.
+- XTAL assignments and 8052 TIMER2/T2CON/RCAP2 reads/writes are denied; XTAL read remains. Direct IE/IP/PCON assignments and legacy IDLE/ONEX1 are denied. 0949/1458 restore the previous BASIC-context EA state, preserving CLOCK/Timer0. The primary USB wrapper must independently suppress ET0 during SDK ownership.
+- XBY/ASC$ write 0A25 admits 0200–6FFF, read 1803 admits 0000–6FFF. Both alternate ASC$ entries 08FE and 128D are checked.
+- ST@ admits starts 0200–6FFA and LD@ 0000–6FFA so all six bytes fit below 7000. MTOP accepts 0300–6F00. User DBY writes are disabled, DBY<100 reads and normal arithmetic/variables are not disabled.
+- Alias AB–AF is checked before slot reuse; ST@/LD@ are passed to the guarded handlers, IDLE/PGM/RROM are denied, and normal STEP/ELSE are untouched. Command dispatch bounds the full token to F0–F9 before indexing; legacy external dispatch at 09F7 is removed.
+- A candidate still needs separate startup, stack-bound, actual USB timing/context and physical BASIC validation. Guards are not a hardware MPU and do not imply safety for arbitrary machine code or corrupt token streams.

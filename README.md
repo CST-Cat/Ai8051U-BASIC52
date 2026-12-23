@@ -1,6 +1,21 @@
-﻿# Ai8051U BASIC-52
+# Ai8051U BASIC-52
 
-Native Intel MCS-51 BASIC V1.2a on STC Ai8051U-34K64, with USB HID console. Not an emulator.
+Native MCS-51 BASIC on STC Ai8051U-34K64 with USB HID. This is firmware running on the MCU, not a host emulator.
+
+## Native versions (real-board acceptance)
+
+| Version | Build documentation | Verified hardware |
+| --- | --- | --- |
+| V1.1 | [port and safety build](ports/v1.1/README-safety.md) | Banner, PRINT, FOR/NEXT, LIST/RUN/NEW |
+| V1.2a | [original release firmware](build/basic_final.hex) | Banner, arithmetic, programs, USB |
+| V1.31 | [port](ports/v1.31/README.md) | Banner, arithmetic, arrays, branches/subroutines, LIST/RUN/NEW |
+| V1.4 beta4 | [port](ports/v1.4/README.md), [clock repair](ports/v1.4/CLOCK-REPAIR.md) | 18 physical HID checks including numbered-line recall, native VT100 insertion and deletion; DATA/READ; CLOCK/TIME |
+
+V1.4 clock variant is the latest tested board configuration. Its SHA-256 is \`34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb\`. Real timing: 11.352 seconds elapsed vs 11.380 seconds on the MCU, with CLOCK 0 freezing the value; repeat HID acceptance 18/18. The firmware preserves the factory ISP and disables incompatible legacy hardware-writing operations.
+
+See [native editor](NATIVE-EDITOR.md) for the optional Windows/SSH VT100 mode. Old default console remains compatible.
+
+This public update contains the port/build code, test harnesses, acceptance records and original-source acquisition references. Third-party binaries, vendor tools, original ROMs and private raw device logs are deliberately not republished; obtain original inputs from their respective authors and verify the pinned hashes before rebuilding.
 
 ## Usage
 
