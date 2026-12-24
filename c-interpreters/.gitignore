@@ -1,0 +1,8 @@
+**/upstream/
+**/out/
+**/out-confirm/
+**/__pycache__/
+**/*.hex
+**/*.ihx
+**/*.exe
+**/*.log

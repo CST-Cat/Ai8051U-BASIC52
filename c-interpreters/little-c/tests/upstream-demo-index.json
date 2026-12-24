@@ -1,0 +1,35 @@
+{
+  "sha256": "ca1632ce750cda4f0d3ee949398ec730794f4de1a23085e64bc0014990170111",
+  "splits": [
+    {
+      "name": "upstream-demo-main",
+      "original_character_start": 0,
+      "original_character_end": 870
+    },
+    {
+      "name": "upstream-nested-loops",
+      "original_character_start": 870,
+      "original_character_end": 1131
+    },
+    {
+      "name": "upstream-assignment-expression",
+      "original_character_start": 1131,
+      "original_character_end": 1310
+    },
+    {
+      "name": "upstream-factorial",
+      "original_character_start": 1310,
+      "original_character_end": 1515
+    },
+    {
+      "name": "upstream-nested-arguments",
+      "original_character_start": 1515,
+      "original_character_end": 1851
+    },
+    {
+      "name": "upstream-loop-and-input",
+      "original_character_start": 1851,
+      "original_character_end": 2219
+    }
+  ]
+}

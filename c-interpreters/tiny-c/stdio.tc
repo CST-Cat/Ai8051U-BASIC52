@@ -1,0 +1,48 @@
+/* Ai8051U library: 1978 owner's manual section 2.9 terminal routines.
+ps char s(0) [
+ int k
+ k=0
+ while(s(k)) [MC s(k),1;k=k+1]
+ return k
+]
+pl char s(0) [
+ MC 13,1
+ return ps s
+]
+pn int n [
+ int k
+ k=2
+ if(n<0) k=k+1
+ MC ' ',1
+ MC n,14
+ while((n=n/10)!=0) k=k+1
+ return k
+]
+putchar char c [
+ if(c==0)c='"'
+ return MC c,1
+]
+pc char c [return putchar c]
+getchar [return MC 2]
+gc [
+ int c,f
+ f=c=MC 2
+ while(c!=13) c=MC 2
+ return f
+]
+gn [
+ int v,c,s,d
+ while(1)[
+  v=0;s=1;d=0
+  c=MC 2
+  while(c==' ')c=MC 2
+  if(c=='-')[s=-1;c=MC 2]
+  else if(c=='+')c=MC 2
+  while((c>='0')*(c<='9'))[v=10*v+c-'0';d=d+1;c=MC 2]
+  while(c!=13)c=MC 2
+  if(d)return s*v
+  ps "number required "
+ ]
+]
+chrdy [return MC 12]
+endlibrary

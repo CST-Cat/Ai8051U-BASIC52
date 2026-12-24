@@ -1,0 +1,43 @@
+{
+  "little-c": {
+    "article": "https://jacobfilipp.com/DrDobbs/articles/DDJ/1989/8908/8908d/8908d.htm",
+    "files": {
+      "article.htm": "f9042525be4ee99c03be99e582728a28cc12f738e34c00f67c656eeec53ce30c",
+      "demo.lc": "ca1632ce750cda4f0d3ee949398ec730794f4de1a23085e64bc0014990170111",
+      "lclib.c": "9fb5e779bd2f625fdce0253deb7160adf2f385296c5a1c5cdf81daccf26f9b46",
+      "littlec.c": "3ebd2155987f574add5ca05e5387f397e6d571f254490e36f0f223198bcc055d",
+      "parser.c": "b2ce92eab4ea1359decae8b511be7b62faebee99d7b67eeeb85d17138ee21611"
+    }
+  },
+  "tiny-c": {
+    "base": "https://raw.githubusercontent.com/tgibson37/tiny-c/862e37019eb29390f8dbb8927253080871f7d9f9/",
+    "urls": {
+      "original-1978-tape.zip": "https://www.sol20.org/tapes/tinyc/tinyc.zip"
+    },
+    "files": {
+      "tc.asm": "63ef2fd081f3831c8e3bdd3643632d7b29004c320f961d11ac4084f047ee6515",
+      "LICENSE": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "README.md": "9990dd999b866d42099a51998571b082134e9f813716294cd05bc39d596cebd5",
+      "SamplePrograms/whileTest.tc": "ec420fd496fea5fb049e22981ad56f67fe13fbdbec61aac37362683d04fbfe8f",
+      "SamplePrograms/pf.tc": "1ef1b40b8d875ef82de548fdafaa74c685b6d9393c0573bff0e4fbeb97a8dade",
+      "pps/library.tc": "4fc2d93fff41861bb85111df6d136a4663e9df28525af97db143147f177e78fa",
+      "testFiles/input_pf.txt": "7e0047ce68e81ced8d388097b60749fdb21adabf761bc2e9b3fabfaae4f3b769",
+      "testFiles/expected_pf.txt": "942dfe0e4d444c6c769e946ac4efd156b89da1f8d013a44660612d9aaa568555",
+      "original-1978-tape.zip": "f4a4356f49adc9025b3bb6b51b228bc22641184bf415098a1f754812c7d9bba3"
+    }
+  },
+  "ci0": {
+    "base": "https://raw.githubusercontent.com/taisukef/ci0/0e290e11e3613036bf85100a44b7be2071e6eb5c/",
+    "files": {
+      "ci0.c": "987796e403ace13afcbce9628e754606f6f2d4e07f141d73a74d40bf7d0c8282",
+      "test/test.c": "181e8ada96eeb972e6236507e943500e8cd8a3710d8e3be9cd38620b8afd0c7d",
+      "test/test0-hello.c": "4818ce1c1839533ba44fab2960a734b501c15ce7fc6cb5ace15d0d42a6d478dc",
+      "test/test1-calc.c": "38f24cb9c73e572d019225170c26a17e0edc0786fba35f055ea9830303214228",
+      "test/test2-while.c": "7747f0d788be5ea6567b006217226ff934af1606f5626acc73b22c4db104dd51",
+      "test/test3-function.c": "334246419164d1f90fa32712bc564dd1d65e9e3fae0fa169213f962337cf12ac",
+      "test/test4-recursive.c": "3cae697bcfdb2ca470b06d167a9b8c253802d12d36a7b5c186725f90dc886260",
+      "test/test5-err.c": "589cb416669cf06fc4927173315a58f3de2f57b23468e742f8a53864288b6590",
+      "test/test6-compare.c": "ea503857d4bfc8f847ac133ced898ec5c5cfecba9607432d44788d36dc0c73df"
+    }
+  }
+}

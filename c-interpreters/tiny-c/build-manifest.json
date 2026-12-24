@@ -1,0 +1,9 @@
+{
+  "identity": "tiny-c 1978 / Gibson-Guthery 1.0",
+  "file": "TinyC1978.hex",
+  "bytes_in_hex": 37705,
+  "highest_address": 38725,
+  "sha256": "f07d1d72d64f750c111cf8dacd7dde6f34e547a2c0c51cf96d4f5cde513d9346",
+  "source_sha256": "63ef2fd081f3831c8e3bdd3643632d7b29004c320f961d11ac4084f047ee6515",
+  "source_capacity": 6143
+}

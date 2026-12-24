@@ -1,0 +1,24 @@
+{
+  "identity": "Little C 1989 / Ai8051U 0.1",
+  "file": "LittleC.hex",
+  "bytes_in_hex": 24078,
+  "program_span_bytes": 24255,
+  "highest_address": 24254,
+  "application_limit_bytes": 64512,
+  "static_xdata_bytes": 30734,
+  "usable_xram_limit": 32767,
+  "stack_bytes": 206,
+  "sha256": "179d8eadcbf0916ecf54c215e5c21907c6c78c3a757967beeabd39e8126c9e23",
+  "identical_clean_builds": [
+    "out",
+    "out-confirm"
+  ],
+  "upstream": {
+    "article.htm": "f9042525be4ee99c03be99e582728a28cc12f738e34c00f67c656eeec53ce30c",
+    "demo.lc": "ca1632ce750cda4f0d3ee949398ec730794f4de1a23085e64bc0014990170111",
+    "lclib.c": "9fb5e779bd2f625fdce0253deb7160adf2f385296c5a1c5cdf81daccf26f9b46",
+    "littlec.c": "3ebd2155987f574add5ca05e5387f397e6d571f254490e36f0f223198bcc055d",
+    "parser.c": "b2ce92eab4ea1359decae8b511be7b62faebee99d7b67eeeb85d17138ee21611"
+  },
+  "sdcc_version": "4.6.0"
+}

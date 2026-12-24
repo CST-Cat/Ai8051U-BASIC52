@@ -1,0 +1,91 @@
+{
+  "physical": [
+    {
+      "name": "test.c",
+      "passed": true
+    },
+    {
+      "name": "test0-hello.c",
+      "passed": true
+    },
+    {
+      "name": "test1-calc.c",
+      "passed": true
+    },
+    {
+      "name": "test2-while.c",
+      "passed": true
+    },
+    {
+      "name": "test3-function.c",
+      "passed": true
+    },
+    {
+      "name": "test4-recursive.c 6",
+      "passed": true
+    },
+    {
+      "name": "test5-err.c",
+      "passed": true
+    },
+    {
+      "name": "test6-compare.c -17",
+      "passed": true
+    },
+    {
+      "name": "test6-compare.c 7",
+      "passed": true
+    },
+    {
+      "name": "large int",
+      "passed": true
+    },
+    {
+      "name": "global",
+      "passed": true
+    },
+    {
+      "name": "else",
+      "passed": true
+    },
+    {
+      "name": "syntax",
+      "passed": true
+    },
+    {
+      "name": "divzero",
+      "passed": true
+    },
+    {
+      "name": "recover",
+      "passed": true
+    }
+  ],
+  "additional_readme_and_token": [
+    {
+      "name": "readme-code",
+      "passed": true,
+      "exact_stdout_reference": true,
+      "physical_seconds": 0.05597779999970953
+    },
+    {
+      "name": "readme-trace",
+      "passed": true,
+      "exact_stdout_reference": true,
+      "physical_seconds": 0.40803909999976895
+    },
+    {
+      "name": "readme-recursive20",
+      "passed": true,
+      "exact_stdout_reference": true,
+      "physical_seconds": 11.160109299999931
+    },
+    {
+      "name": "source-token-flag",
+      "passed": true,
+      "exact_stdout_reference": true,
+      "physical_seconds": 0.023957100000188802
+    }
+  ],
+  "origin": "8 files from upstream; compare runs with two args yield 9 groups. 6 local regression groups. 4 extra groups compare README diagnostics/recursion and token output to independently built original."
+}

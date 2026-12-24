@@ -1,0 +1,296 @@
+{
+  "physical": [
+    {
+      "name": "integer-multiply",
+      "passed": true
+    },
+    {
+      "name": "precedence",
+      "passed": true
+    },
+    {
+      "name": "grouped",
+      "passed": true
+    },
+    {
+      "name": "signed-div",
+      "passed": true
+    },
+    {
+      "name": "positive-remainder",
+      "passed": true
+    },
+    {
+      "name": "signed-char",
+      "passed": true
+    },
+    {
+      "name": "int-wraparound",
+      "passed": true
+    },
+    {
+      "name": "signed-min-display",
+      "passed": true
+    },
+    {
+      "name": "inclusive-upper-subscript",
+      "passed": true
+    },
+    {
+      "name": "array",
+      "passed": true
+    },
+    {
+      "name": "while",
+      "passed": true
+    },
+    {
+      "name": "if-else",
+      "passed": true
+    },
+    {
+      "name": "equality",
+      "passed": true
+    },
+    {
+      "name": "inequality",
+      "passed": true
+    },
+    {
+      "name": "relational",
+      "passed": true
+    },
+    {
+      "name": "signed-int-variable",
+      "passed": true
+    },
+    {
+      "name": "character-output",
+      "passed": true
+    },
+    {
+      "name": "string-output",
+      "passed": true
+    },
+    {
+      "name": "output-cross-63-report",
+      "passed": true
+    },
+    {
+      "name": "manual-section-3.6-addition",
+      "passed": true
+    },
+    {
+      "name": "manual-pn-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-ps-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-pl-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-gc-whole-line",
+      "passed": true
+    },
+    {
+      "name": "manual-gn-signed-line",
+      "passed": true
+    },
+    {
+      "name": "manual-Figure-1-1-1976-random",
+      "passed": true
+    },
+    {
+      "name": "unknown-symbol",
+      "passed": true
+    },
+    {
+      "name": "array-out-of-bounds",
+      "passed": true
+    },
+    {
+      "name": "unsupported-disk",
+      "passed": true
+    },
+    {
+      "name": "unsupported-monitor",
+      "passed": true
+    },
+    {
+      "name": "recovery-after-error",
+      "passed": true
+    },
+    {
+      "name": "recursive-factorial",
+      "passed": true
+    },
+    {
+      "name": "global-and-main",
+      "passed": true
+    },
+    {
+      "name": "Gibson-whileTest-original",
+      "passed": true
+    }
+  ],
+  "instruction_level": [
+    {
+      "name": "integer-multiply",
+      "passed": true
+    },
+    {
+      "name": "precedence",
+      "passed": true
+    },
+    {
+      "name": "grouped",
+      "passed": true
+    },
+    {
+      "name": "signed-div",
+      "passed": true
+    },
+    {
+      "name": "positive-remainder",
+      "passed": true
+    },
+    {
+      "name": "signed-char",
+      "passed": true
+    },
+    {
+      "name": "int-wraparound",
+      "passed": true
+    },
+    {
+      "name": "signed-min-display",
+      "passed": true
+    },
+    {
+      "name": "inclusive-upper-subscript",
+      "passed": true
+    },
+    {
+      "name": "array",
+      "passed": true
+    },
+    {
+      "name": "while",
+      "passed": true
+    },
+    {
+      "name": "if-else",
+      "passed": true
+    },
+    {
+      "name": "equality",
+      "passed": true
+    },
+    {
+      "name": "inequality",
+      "passed": true
+    },
+    {
+      "name": "relational",
+      "passed": true
+    },
+    {
+      "name": "signed-int-variable",
+      "passed": true
+    },
+    {
+      "name": "character-output",
+      "passed": true
+    },
+    {
+      "name": "string-output",
+      "passed": true
+    },
+    {
+      "name": "output-cross-63-report",
+      "passed": true
+    },
+    {
+      "name": "manual-section-3.6-addition",
+      "passed": true
+    },
+    {
+      "name": "manual-pn-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-ps-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-pl-return-count",
+      "passed": true
+    },
+    {
+      "name": "manual-gc-whole-line",
+      "passed": true
+    },
+    {
+      "name": "manual-gn-signed-line",
+      "passed": true
+    },
+    {
+      "name": "manual-Figure-1-1-1976-random",
+      "passed": true
+    },
+    {
+      "name": "unknown-symbol",
+      "passed": true
+    },
+    {
+      "name": "array-out-of-bounds",
+      "passed": true
+    },
+    {
+      "name": "unsupported-disk",
+      "passed": true
+    },
+    {
+      "name": "unsupported-monitor",
+      "passed": true
+    },
+    {
+      "name": "recovery-after-error",
+      "passed": true
+    },
+    {
+      "name": "recursive-factorial",
+      "passed": true
+    },
+    {
+      "name": "global-and-main",
+      "passed": true
+    },
+    {
+      "name": "Gibson-whileTest-original",
+      "passed": true
+    }
+  ],
+  "prior_revision_author_programs": [
+    {
+      "name": "1978-manual-Figure1-1-full-guess-game",
+      "passed": true
+    },
+    {
+      "name": "1978-cassette-original-library",
+      "passed": true
+    }
+  ],
+  "piranha": {
+    "source_revision": "author archive pf.tc + original 1978 pft and author random library",
+    "full_game_completed": true,
+    "matches_instruction_level_full_transcript": true,
+    "historical_16bit_score": 995,
+    "later_2017_host_reference_score": 970,
+    "modern_reference_equal": false
+  }
+}

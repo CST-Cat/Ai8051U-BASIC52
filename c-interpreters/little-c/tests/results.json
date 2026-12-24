@@ -1,0 +1,225 @@
+{
+  "physical": [
+    {
+      "name": "upstream-demo-main",
+      "passed": true
+    },
+    {
+      "name": "upstream-nested-loops",
+      "passed": true
+    },
+    {
+      "name": "upstream-assignment-expression",
+      "passed": true
+    },
+    {
+      "name": "upstream-factorial",
+      "passed": true
+    },
+    {
+      "name": "upstream-nested-arguments",
+      "passed": true
+    },
+    {
+      "name": "upstream-loop-and-input",
+      "passed": true
+    },
+    {
+      "name": "precedence-and-return",
+      "passed": true
+    },
+    {
+      "name": "recursive-return",
+      "passed": true
+    },
+    {
+      "name": "global-local-shadow",
+      "passed": true
+    },
+    {
+      "name": "char-and-putch",
+      "passed": true
+    },
+    {
+      "name": "all-five-libraries",
+      "passed": true
+    },
+    {
+      "name": "operators",
+      "passed": true
+    },
+    {
+      "name": "while-do-for",
+      "passed": true
+    },
+    {
+      "name": "list-and-rerun",
+      "passed": true
+    },
+    {
+      "name": "undefined-function",
+      "passed": true
+    },
+    {
+      "name": "recovery-1",
+      "passed": true
+    },
+    {
+      "name": "unbalanced-brace",
+      "passed": true
+    },
+    {
+      "name": "recovery-2",
+      "passed": true
+    },
+    {
+      "name": "division-by-zero",
+      "passed": true
+    },
+    {
+      "name": "recovery-3",
+      "passed": true
+    },
+    {
+      "name": "bad-parenthesis",
+      "passed": true
+    },
+    {
+      "name": "recovery-4",
+      "passed": true
+    },
+    {
+      "name": "braceless-true-branch-observation",
+      "passed": true
+    },
+    {
+      "name": "braceless-false-branch-diagnostic",
+      "passed": true
+    },
+    {
+      "name": "recovery-5",
+      "passed": true
+    }
+  ],
+  "instruction_level": [
+    {
+      "name": "upstream-demo-main",
+      "passed": true
+    },
+    {
+      "name": "upstream-nested-loops",
+      "passed": true
+    },
+    {
+      "name": "upstream-assignment-expression",
+      "passed": true
+    },
+    {
+      "name": "upstream-factorial",
+      "passed": true
+    },
+    {
+      "name": "upstream-nested-arguments",
+      "passed": true
+    },
+    {
+      "name": "upstream-loop-and-input",
+      "passed": true
+    },
+    {
+      "name": "precedence-and-return",
+      "passed": true
+    },
+    {
+      "name": "recursive-return",
+      "passed": true
+    },
+    {
+      "name": "global-local-shadow",
+      "passed": true
+    },
+    {
+      "name": "char-and-putch",
+      "passed": true
+    },
+    {
+      "name": "all-five-libraries",
+      "passed": true
+    },
+    {
+      "name": "operators",
+      "passed": true
+    },
+    {
+      "name": "while-do-for",
+      "passed": true
+    },
+    {
+      "name": "list-and-rerun",
+      "passed": true
+    },
+    {
+      "name": "undefined-function",
+      "passed": true
+    },
+    {
+      "name": "recovery-1",
+      "passed": true
+    },
+    {
+      "name": "unbalanced-brace",
+      "passed": true
+    },
+    {
+      "name": "recovery-2",
+      "passed": true
+    },
+    {
+      "name": "division-by-zero",
+      "passed": true
+    },
+    {
+      "name": "recovery-3",
+      "passed": true
+    },
+    {
+      "name": "bad-parenthesis",
+      "passed": true
+    },
+    {
+      "name": "recovery-4",
+      "passed": true
+    },
+    {
+      "name": "braceless-true-branch-observation",
+      "passed": true
+    },
+    {
+      "name": "braceless-false-branch-diagnostic",
+      "passed": true
+    },
+    {
+      "name": "recovery-5",
+      "passed": true
+    }
+  ],
+  "origin": "6 groups partition the complete original DDJ demo; 19 local groups exercise functionality/diagnostics. Not full ISO C. Four added groups cover the entire 3 original teaching examples (including one instrumentation observation). Total physical groups: 29.",
+  "additional_original_article_teaching_examples": [
+    {
+      "name": "article-example1-braceless-negative",
+      "passed": true
+    },
+    {
+      "name": "article-example2-1000-puts",
+      "passed": true
+    },
+    {
+      "name": "article-example3-original",
+      "passed": true
+    },
+    {
+      "name": "article-example3-shadow-observation",
+      "passed": true
+    }
+  ]
+}

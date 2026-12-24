@@ -1,0 +1,29 @@
+{
+  "identity": "ci0 / Ai8051U README-1",
+  "file": "ci0.hex",
+  "bytes_in_hex": 32125,
+  "program_span_bytes": 32302,
+  "highest_address": 32301,
+  "application_limit_bytes": 64512,
+  "static_xdata_bytes": 22098,
+  "usable_xram_limit": 32767,
+  "stack_bytes": 144,
+  "sha256": "d0a1f38cea7727d18768ea8fa2320c751db361c709d3f0576901c271d34ffe80",
+  "identical_clean_builds": [
+    "out",
+    "out-confirm"
+  ],
+  "upstream": {
+    ".gitattributes": "d8fb0de4792538f93822b2c0d235604921299d5e54a3d6ec7a6cb34536e8bf1e",
+    ".gitignore": "7bdd34b82981310baf0c2fb71cfd4d1fa0b39b2f6c2616f00536988b5c94e231",
+    "c-wasm.sh": "39f3f88ce418629f36cd8bbff3a33e3bf23e70715c3da5f9863c65bee2ed9fc6",
+    "c.bat": "6d4f54ca63a95f9ca4f84a325f2b0934e8f0d13229aabedb51f3e8fbd0f60bb2",
+    "c.sh": "a6c7cd3af734dc536a38da88498b8a290b83d8e9995be502c8ab53eb15bd5124",
+    "ci0.c": "987796e403ace13afcbce9628e754606f6f2d4e07f141d73a74d40bf7d0c8282",
+    "ci0.wasm": "5cfd70644130d4eac633757fa9d535dbe993244153682556e89daf219e6e18c5",
+    "index.html": "bb0a088642f4dc3ffdeb4ba1e0da2fab32ee1c1fd703a9522fe70c527a15aa3b",
+    "README.md": "478b8a46743b51ef15581ff99edd6ce658afdb989761adea1f97d6190c63ee90",
+    "webci0.png": "4d92dee074a8761a44f324401f1403ca23af24283a78771ce0c162d292ae7aea"
+  },
+  "sdcc_version": "4.6.0"
+}
