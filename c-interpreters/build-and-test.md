@@ -68,3 +68,7 @@ ci0, at ci0>:
 Little C commands :new, :list, :run, :help; :quit exits the terminal. tiny-c commands :new, +source line, :list, :run, immediate statements; .exit on host. ci0 commands .new, .list, .run [arg], .code, .trace, .token, .help; .exit on host. Program source remains in volatile RAM.
  
 [Project navigation](../README.md).
+
+## Optional Native Clock Audit
+
+The baseline language images expose no original wall-clock API. Independently timed optional diagnostic images preserve the original engine and report actual runtime CLKDIV and hardware Timer0 ticks during USB idle and interpreter computation. See [diagnostic build and measurement](clock-audit/diagnostic.md) and [sanitized measured results](clock-audit/clock-results.json). Baseline build manifests are unchanged.

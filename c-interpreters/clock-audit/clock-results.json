@@ -1,0 +1,151 @@
+{
+  "schema": "ai8051u-clock-audit-v1",
+  "measurement": "Independent Windows monotonic QPC compared to continuously running hardware Timer0 /12T 5 ms interrupt counter on diagnostic HEX only; old baseline not directly measured.",
+  "threshold_abs_percent": 1.0,
+  "ports": {
+    "tiny": {
+      "baseline_sha256": "f07d1d72d64f750c111cf8dacd7dde6f34e547a2c0c51cf96d4f5cde513d9346",
+      "diagnostic_sha256": "209cc4cbc67ac65cc2968202ef24ddfc90ab7f4bb5a5009cedf3db364905e2f7",
+      "code_bytes": 38109,
+      "code_span_bytes": 38726,
+      "static_xdata_bytes": 6752,
+      "two_identical_builds": true,
+      "official_8bit_40MHz_configuration_confirmed": true,
+      "eeprom_preserved_1KiB": true,
+      "full_regression_group_counts": [
+        34,
+        3,
+        1
+      ],
+      "measurements": [
+        {
+          "segment": "USB-idle",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 1057,
+          "elapsed_reference_seconds": 5.26527535,
+          "elapsed_board_seconds": 5.2851057,
+          "signed_error_percent": 0.376625127496899,
+          "inferred_effective_cpu_hz": 40150650.05099876,
+          "host_roundtrip_uncertainty_ms": 14.76175,
+          "passed": true
+        },
+        {
+          "segment": "interpreter-computation",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 2896,
+          "elapsed_reference_seconds": 14.4160382,
+          "elapsed_board_seconds": 14.4802896,
+          "signed_error_percent": 0.445693880028708,
+          "inferred_effective_cpu_hz": 40178277.55201148,
+          "host_roundtrip_uncertainty_ms": 15.9238,
+          "passed": true
+        }
+      ]
+    },
+    "little": {
+      "baseline_sha256": "179d8eadcbf0916ecf54c215e5c21907c6c78c3a757967beeabd39e8126c9e23",
+      "diagnostic_sha256": "b32702a397bc3fbfb68f89879db2a782769270ace6d54fb3034e7aaf34ddc143",
+      "code_bytes": 24482,
+      "code_span_bytes": 24657,
+      "static_xdata_bytes": 30743,
+      "two_identical_builds": true,
+      "official_8bit_40MHz_configuration_confirmed": true,
+      "eeprom_preserved_1KiB": true,
+      "full_regression_group_counts": [
+        29
+      ],
+      "measurements": [
+        {
+          "segment": "USB-idle",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 1057,
+          "elapsed_reference_seconds": 5.26527245,
+          "elapsed_board_seconds": 5.2851057,
+          "signed_error_percent": 0.3766804128056078,
+          "inferred_effective_cpu_hz": 40150672.16512224,
+          "host_roundtrip_uncertainty_ms": 14.708950000000002,
+          "passed": true
+        },
+        {
+          "segment": "interpreter-computation",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 4985,
+          "elapsed_reference_seconds": 24.8320095,
+          "elapsed_board_seconds": 24.9254985,
+          "signed_error_percent": 0.3764858417922179,
+          "inferred_effective_cpu_hz": 40150594.33671689,
+          "host_roundtrip_uncertainty_ms": 15.9634,
+          "passed": true
+        }
+      ]
+    },
+    "ci0": {
+      "baseline_sha256": "d0a1f38cea7727d18768ea8fa2320c751db361c709d3f0576901c271d34ffe80",
+      "diagnostic_sha256": "8d639f7c66a1196971c1ff86724a62808827e78823d4f2b03b69609009cc315f",
+      "code_bytes": 32529,
+      "code_span_bytes": 32704,
+      "static_xdata_bytes": 22107,
+      "two_identical_builds": true,
+      "official_8bit_40MHz_configuration_confirmed": true,
+      "eeprom_preserved_1KiB": true,
+      "full_regression_group_counts": [
+        15,
+        4
+      ],
+      "measurements": [
+        {
+          "segment": "USB-idle",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 1057,
+          "elapsed_reference_seconds": 5.26522365,
+          "elapsed_board_seconds": 5.2851057,
+          "signed_error_percent": 0.3776107402389206,
+          "inferred_effective_cpu_hz": 40151044.296095565,
+          "host_roundtrip_uncertainty_ms": 14.77035,
+          "passed": true
+        },
+        {
+          "segment": "interpreter-computation",
+          "cpu_clock_divider": 1,
+          "initial_divider": 1,
+          "interrupt_enable_reg_hex": "0x82",
+          "timer_control_reg_hex": "0x10",
+          "timer_mode_reg_hex": "0x0",
+          "autoreload_period_ticks": 16667,
+          "board_timer_interrupts": 2246,
+          "elapsed_reference_seconds": 11.18411985,
+          "elapsed_board_seconds": 11.2302246,
+          "signed_error_percent": 0.41223404808201636,
+          "inferred_effective_cpu_hz": 40164893.61923281,
+          "host_roundtrip_uncertainty_ms": 15.98375,
+          "passed": true
+        }
+      ]
+    }
+  }
+}
