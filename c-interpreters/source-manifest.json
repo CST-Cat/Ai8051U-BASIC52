@@ -12,7 +12,8 @@
   "tiny-c": {
     "base": "https://raw.githubusercontent.com/tgibson37/tiny-c/862e37019eb29390f8dbb8927253080871f7d9f9/",
     "urls": {
-      "original-1978-tape.zip": "https://www.sol20.org/tapes/tinyc/tinyc.zip"
+      "original-1978-tape.zip": "https://www.sol20.org/tapes/tinyc/tinyc.zip",
+      "original-manual.pdf": "https://archive.org/download/tiny-c_manual/tiny-c_manual.pdf"
     },
     "files": {
       "tc.asm": "63ef2fd081f3831c8e3bdd3643632d7b29004c320f961d11ac4084f047ee6515",
@@ -23,7 +24,8 @@
       "pps/library.tc": "4fc2d93fff41861bb85111df6d136a4663e9df28525af97db143147f177e78fa",
       "testFiles/input_pf.txt": "7e0047ce68e81ced8d388097b60749fdb21adabf761bc2e9b3fabfaae4f3b769",
       "testFiles/expected_pf.txt": "942dfe0e4d444c6c769e946ac4efd156b89da1f8d013a44660612d9aaa568555",
-      "original-1978-tape.zip": "f4a4356f49adc9025b3bb6b51b228bc22641184bf415098a1f754812c7d9bba3"
+      "original-1978-tape.zip": "f4a4356f49adc9025b3bb6b51b228bc22641184bf415098a1f754812c7d9bba3",
+      "original-manual.pdf": "a1f67bae37944a72a9be34525aed01693eb9fceccadacadb9f40439b5702c6b9"
     }
   },
   "ci0": {

@@ -14,13 +14,16 @@ Sources: [Tom Gibson's pinned repository](https://github.com/tgibson37/tiny-c/tr
 - Chapter 4.2 Piranha Fish: v0.2 increased source RAM buffer from 4095 to 6143 bytes. The author's archive pf.tc ran with executable semantics intact (only whitespace/comments normalized), original pft and author's random library supplied separately. The author's input file ran five trips to completion on an actual board: all nine people across, 995 points. The entire normalized real-board transcript matched the 8051 instruction-level run.
 - Later 2017 reference expected 970, not 995. This comparison is explicitly not marked passed. The historical 16-bit arithmetic explains the first divergence: seed 7 produces 49, 343, 2401, 16807 in both versions. Next product 117649 wraps signed 16-bit to -13423; abs gives 13423, random(0,1)=1 rather than 32-bit random(0,1)=0. The pierced canoe changes subsequent events. Do not switch the historical machine's word size to imitate a later implementation.
 
-### Not yet covered
+- Chapter 4.1 Figure 4-1, pp. 4-3/4-4: all six additional routines (`htoi`, `blanks`, `ceq`, `itoh`, `itoa`, `moven`) transcribed against the original printed-page images, with original 1978 `movebl` from tape. Verified digit termination, leading blanks, empty/prefix/mismatch comparisons, positive hex conversion, signed recursive decimal conversion and overlapping moves both directions. This is not an exhaustive test of all 16-bit inputs; the original single-digit `itoa` path does not write a string terminator itself.
+- Chapter 4.4 Figure 4-2, pp. 4-32/4-33: original `letter`, `morse`, `practice` functions and random logic tested through native text observation. All 26 lower-case Morse encodings matched independent standard values, SOS and blank/unsupported uppercase handling checked, and the original interactive practice routine was tested with a fixed seed, counts and repeats. Only `dot`, `dash`, `pause` are replaced with ASCII observation adapters; original `bell`, `lots`, `space` are not executed. The manual itself notes hardware-specific dot/dash adaptations may be needed. No sound or wall-clock timing claim.
+- These three supplemental groups passed both instruction-level and actual HID execution on unchanged v0.2 firmware.
+
+### Not covered
 
 | Original manual section | Scope |
 |---|---|
-| 4.1 optional library | random tested as original function/game. Other complete original optional-library routines (hex and integer conversions and some pointer/string operations) not all verified. |
 | 4.3 standard library/PPS | Original subset exercised. The full PPS editor/session and memory-map-specific machine call 11 are not claimed working; this port uses its own RAM source entry. Original disk/tape MC 3–6 explicitly report error. |
-| 4.4 Morse generator | Original routine needs hardware-dependent monitor/device calls and bell timing; not supported/tested. |
+| 4.4 Morse generator | Original letter/morse/practice algorithm tested; physical bell/monitor calls and timing are not supported/tested. |
 | 4.5 tape-to-printer | Requires cassette input/printing device calls, unsupported. |
 | 4.6 TV graphics/Meteor Shower | Requires original TV/graphics machine calls, unsupported. |
 | 2017 author's test.c/testFiles | Separate later C implementation with additional extensions/dependencies; not claimed passed as a suite. |

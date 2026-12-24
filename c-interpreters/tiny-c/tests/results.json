@@ -292,5 +292,45 @@
     "historical_16bit_score": 995,
     "later_2017_host_reference_score": 970,
     "modern_reference_equal": false
+  },
+  "manual_supplemental": {
+    "manual_pdf_sha256": "a1f67bae37944a72a9be34525aed01693eb9fceccadacadb9f40439b5702c6b9",
+    "firmware_sha256": "f07d1d72d64f750c111cf8dacd7dde6f34e547a2c0c51cf96d4f5cde513d9346",
+    "original_manual_pages": [
+      "4-3",
+      "4-4",
+      "4-32",
+      "4-33"
+    ],
+    "local_transcripts_sha256": {
+      "figure-4-1-transcript.tc": "cba61a93cc588592d06df361e29642c7f574c7d35df7f1f5959bcaa79b6a4509",
+      "figure-4-2-logic-transcript.tc": "a870560293e1121c6df6314108c3b0526125da421e4e1037815e61368a1ff3b3"
+    },
+    "cases": [
+      {
+        "case": "optional-figure4-1",
+        "source_sha256": "87b86dfdb80fe7c7383defbf63eca4728399a2b2789d5d0c70f26308f48f95d7",
+        "instruction_level_passed": true,
+        "physical_passed": true,
+        "transcript_equal": true
+      },
+      {
+        "case": "morse-figure4-2-all-letters",
+        "source_sha256": "ed61d2a599eeb0fca15fd82cf8fcf2777a0161daa36587dc17884d0343077a59",
+        "instruction_level_passed": true,
+        "physical_passed": true,
+        "transcript_equal": true
+      },
+      {
+        "case": "morse-figure4-2-practice",
+        "source_sha256": "9c834a2895163b6e95bd928a7045e53028aa3afdb1635949cea1c4616ce2bdb4",
+        "instruction_level_passed": true,
+        "physical_passed": true,
+        "transcript_equal": true
+      }
+    ],
+    "scope": "Original optional library and original Morse control and encoding logic. dot/dash/pause are HID text adapters; no physical buzzer/timing claims.",
+    "eeprom_partition_kib": 1,
+    "eeprom_erase": false
   }
 }
