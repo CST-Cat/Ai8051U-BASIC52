@@ -1,15 +1,18 @@
-# Ai8051U BASIC-52
+# Ai8051U Interpreters
 
-Native MCS-51 BASIC on STC Ai8051U-34K64 with USB HID. This is firmware running on the MCU, not a host emulator.
+Historical language interpreters running natively on STC Ai8051U-34K64 with USB HID, not host emulators. Each firmware image is separate and runs on the MCU.
 
-## 快速开始 / Quick start (V1.4 beta4)
+- **BASIC-52:** V1.1, V1.2a, V1.31 and V1.4 beta4 (build and usage below).
+- **[Classic C interpreters](c-interpreters/README.md):** Little C, 1978 tiny-c and ci0, with reproducible builds and real-board test reports.
+
+## BASIC-52 快速开始 / Quick start (V1.4 beta4)
 
 **硬件：STC Ai8051U-34K64。** Windows 11 + 原厂 AiCube-ISP + Python 3；一根支持数据的 USB 线。已经烧录时直接进入步骤 3，不需要重新烧录。
 
 ### 1. 构建 V1.4 时钟修正版
 
 ```powershell
-git clone https://github.com/CST-Cat/Ai8051U-BASIC52.git
+git clone https://github.com/CST-Cat/Ai8051U-Interpreters.git Ai8051U-BASIC52
 cd Ai8051U-BASIC52
 New-Item -ItemType Directory -Force ports/v1.4/upstream,ports/tools/asem5113
 Invoke-WebRequest 'https://www.efton.sk/basic/brd2.hex' -OutFile ports/v1.4/upstream/brd2.hex
