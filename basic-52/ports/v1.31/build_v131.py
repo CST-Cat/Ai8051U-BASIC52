@@ -11,16 +11,16 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 UP = ROOT / 'upstream'
-IN = ROOT / 'inputs'
+IN = ROOT.parent.parent / 'build-inputs'
 OUT = ROOT / 'out'
 TOOL = ROOT.parent / 'tools' / 'asem5113' / 'ASEMW.EXE'
 PINNED = {
     UP / 'basic52-v131.asm': '2efa96badf509075de3c7632b09db0ef5bbc1dc52ecd33e3ca21a11a9ac320a9',
     UP / 'basic52-v131.hex': '746974d9b248f13978d38b8bef584ec590deea519211f4a7654e65f04609a3ae',
     UP / 'i2csfr.zip': '910142f0a5f2b0b76982c58b27ced90a21b83c234a489210c6b019ab322435e4',
-    IN / 'basic_final.bin': '0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d',
-    IN / 'hooks.ihx': 'af622c8c31c4e98832a3fcb29d952c1952e0b1338ae03b9fc857d9361f341c2f',
-    IN / 'usb_bridge.ihx': '9fd9d1fc9d35b36a730a51dca5a603c39036d71e8f6e55af4cb3cdea57ddc99e',
+    IN / 'v1.2a-pre-clock-rom.input': '0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d',
+    IN / 'usb-hooks-ihex.input': 'af622c8c31c4e98832a3fcb29d952c1952e0b1338ae03b9fc857d9361f341c2f',
+    IN / 'usb-bridge-ihex.input': '9fd9d1fc9d35b36a730a51dca5a603c39036d71e8f6e55af4cb3cdea57ddc99e',
 }
 
 
@@ -117,10 +117,10 @@ def base_port(rebuild_asm):
         require(dump(asm, 0, 0x2000) == dump(orig, 0, 0x2000), 'assembled V1.31 bytes differ from upstream HEX')
         require(all(actual.get(k) == a for k, a in entry.items()), 'assembled symbols differ from reviewed ABI')
 
-    old = (IN / 'basic_final.bin').read_bytes()
-    hooks = read_hex(IN / 'hooks.ihx')
-    bridge_input = read_hex(IN / 'usb_bridge.ihx')
-    mp = (IN / 'usb_bridge.map').read_text(encoding='ascii', errors='replace')
+    old = (IN / 'v1.2a-pre-clock-rom.input').read_bytes()
+    hooks = read_hex(IN / 'usb-hooks-ihex.input')
+    bridge_input = read_hex(IN / 'usb-bridge-ihex.input')
+    mp = (IN / 'usb-bridge-map.input').read_text(encoding='ascii', errors='replace')
     isr = re.search(r'^C:\s+([0-9A-Fa-f]+)\s+_usb_isr\s', mp, re.M)
     require(isr is not None and int(isr[1], 16) == 0x8524, 'USB vector target mismatch')
     require(bridge_input.get(0x8000) is not None and bridge_input.get(0x8524) is not None, 'missing USB entry/ISR')
@@ -204,7 +204,7 @@ def output(mem, name, entry, hook_tail):
                 'original_symbols': {n: f'0x{a:04X}' for n, a in entry.items()},
                 'reset_hook_tail': f'0x{hook_tail:04X}', 'USB_ISR': '0x8524',
                 'disabled_legacy_operations': ['PROG', 'PGM', 'ERASE', 'TIMER2/T2CON/RCAP2 reads and writes'],
-                'input_hashes': {str(k.relative_to(ROOT)).replace('\\', '/'): v for k, v in PINNED.items()},
+                'input_hashes': {str(k.relative_to(ROOT.parent.parent)).replace('\\', '/'): v for k, v in PINNED.items()},
                 'validation': 'Static HEX, checksums, ROM map and USB payload; no flashing or MCU run.'}
     p.with_name(p.name + '.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='ascii')
     print(json.dumps(manifest, indent=2))

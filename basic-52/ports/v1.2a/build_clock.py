@@ -12,10 +12,11 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
 SHARED=HERE.parent/"v1.4"
 STEM="Ai8051U-BASIC52-v1.2a-USB-clock"
+BASE_BIN=ROOT/"build-inputs/v1.2a-pre-clock-rom.input"
+BASE_HEX_SHA="2d1767c8739bfa5cd7b0d88f6aac71858e3ce24ae01cbed5d110b218c95b0d74"
 PIN={
-    ROOT/"build/basic_final.bin":"0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d",
-    ROOT/"build/basic_final.hex":"2d1767c8739bfa5cd7b0d88f6aac71858e3ce24ae01cbed5d110b218c95b0d74",
-    SHARED/"audit.py":"fb387865e4fb83abae12a882c73d5aedbf6b998eb9d05c47200cb05ea4f46ae0",
+    BASE_BIN:"0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d",
+    SHARED/"audit.py":"4eaa9884b6c54e2ef3bc12c24fb7f2f0820fcd74074e5560e5fafc2c2c8d96a6",
     SHARED/"bridge_asm.py":"f5f9dac426d0c07e900f21981581b776b53bc762b94d075a9b14b381ae1809c2",
     SHARED/"wall_clock.py":"87c0853fc89759994d5289d3ba1b8939bf682bd8d8d4ab72fb0877acdee34d2f",
 }
@@ -24,6 +25,20 @@ import audit, bridge_asm, wall_clock
 from audit import at,load_ihex,need,segments
 
 def digest(data):return sha256(data).hexdigest()
+
+def baseline_hex(base):
+    """Reconstruct the pinned historical IHEX in memory, never as a flashable file."""
+    rows=[]
+    for a in range(0,len(base),16):
+        data=base[a:a+16]
+        if all(v==0xff for v in data):continue
+        rec=bytes((len(data),a>>8,a&255,0))+data
+        rows.append(":"+(rec+bytes((-sum(rec)&255,))).hex().upper())
+    rows.append(":00000001FF")
+    raw=("\r\n".join(rows)+"\r\n").encode("ascii")
+    need(digest(raw)==BASE_HEX_SHA,"historical IHEX reconstruction mismatch")
+    return raw
+
 def addr(a):return a.to_bytes(2,"big")
 def jump(a):return b"\x02"+addr(a)
 def call(a):return b"\x12"+addr(a)
@@ -102,8 +117,8 @@ def main():
     args=cli.parse_args()
     inputs={p:p.read_bytes() for p in PIN}
     for p,h in PIN.items(): need(digest(inputs[p])==h,f"input changed: {p.name}")
-    base=inputs[ROOT/"build/basic_final.bin"]
-    reference=load_ihex(inputs[ROOT/"build/basic_final.hex"])
+    base=inputs[BASE_BIN]
+    reference=load_ihex(baseline_hex(base))
     need(len(base)==41631 and at(reference,0,len(base))==base,"mismatched native baseline")
     rom=dict(enumerate(base)); patches=[]
     need(b"*MCS-51(tm) BASIC V1.2a*" in base[:0x2000],"wrong original native interpreter")
@@ -188,7 +203,7 @@ def main():
     name=STEM+("-native-xtal" if args.native_xtal else "")
     out.mkdir(exist_ok=True)
     manifest={"BASIC":"MCS-51(tm) BASIC V1.2a","processor":"Ai8051U native 8-bit",
-        "base_hex_sha256":PIN[ROOT/"build/basic_final.hex"],"hex_sha256":digest(hx),"bin_sha256":digest(final),
+        "base_hex_sha256":BASE_HEX_SHA,"hex_sha256":digest(hx),"bin_sha256":digest(final),
         "flash_bytes":len(final),"changed_bytes":len(changed),"patches":patches,
         "clock":{"wall_data":"7274..7277","isr":"000B -> 3C00","mode":"12T Timer0/16-bit auto-reload 5ms",
                  "reload_40_mhz":"BEE5","reload_20_mhz":"DF73","ticks_in_native_sdk":True,

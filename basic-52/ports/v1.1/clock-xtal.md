@@ -1,5 +1,7 @@
 # V1.1 clock + cold-start XTAL candidate
 
+**Supported firmware:** run python -B ../../build_verified.py --version 1.1 from this directory. Select release/basic52-v1.1-clock-xtal.hex from the BASIC-52 project root, with the SHA below. All earlier stages are build-only.
+
 Use `python -B build_clock_v11_xtal.py` on Windows to rebuild the preferred
 candidate under `build-clock-xtal`. It rebuilds from the original, pinned
 safety-only image and independently assembles `clock_v11.a51`.

@@ -12,5 +12,5 @@ for a in range(0,len(b),16):
  rows.append(':'+(r+bytes([-sum(r)&255])).hex().upper())
 rows.append(':00000001FF')
 (root/'build/basic_final.hex').write_text('\n'.join(rows)+'\n')
-print('clean BASIC-52 firmware',len(b))
+print('BUILD-ONLY pre-clock BASIC-52 baseline; do not flash',len(b))
 

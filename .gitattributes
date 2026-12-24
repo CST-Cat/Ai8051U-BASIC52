@@ -1,5 +1,5 @@
 # Keep pinned BASIC baseline and checksummed sources byte-for-byte on Windows.
-/basic-52/build/** -text
+/basic-52/build-inputs/*.input -text
 /basic-52/ports/v1.4/audit.py -text
 /basic-52/ports/v1.4/bridge_asm.py -text
 /basic-52/ports/v1.4/wall_clock.py -text

@@ -1,5 +1,7 @@
 # Ai8051U BASIC-52 V1.1 safety + wall clock
 
+**Historical first clock patch, not a release.** This stage has a known XTAL cold-start failure. Do not flash it. Use [the final CLOCK/XTAL repair](clock-xtal.md) via python -B ../../build_verified.py --version 1.1.
+
 Rebuild on Windows from this directory: `python -B build_clock_v11.py`.
 It requires the pinned `build-safety` V1.1 HEX/BIN and existing official
 ASEM-51 under `ports/tools`. The clock candidate is emitted only under

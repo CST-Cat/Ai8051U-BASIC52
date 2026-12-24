@@ -11,9 +11,6 @@
 **/__pycache__/
 *.pyc
 /build/*
-!/build/ai8051u-basic52.bin
-!/build/basic_final.hex
-!/build/basic_final.bin
 /flash-target.sha256
 /ports/tools/
 /ports/*/upstream/
@@ -23,7 +20,5 @@
 /ports/*/out*/
 /ports/*/*acceptance.json
 
-!/build/hooks.ihx
 
-!/build/usb_bridge.map
-!/build/usb_bridge.ihx
+/release/

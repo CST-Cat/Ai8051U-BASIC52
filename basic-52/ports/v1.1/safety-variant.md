@@ -1,5 +1,7 @@
 # Ai8051U native BASIC-52 V1.1 safety variant
 
+**Historical build-only intermediate. Its CLOCK still misses USB idle time. Do not flash it.** Use python -B ../../build_verified.py --version 1.1 from this directory; see [final repair](clock-xtal.md).
+
 From the Windows port directory, run `python -B build_v11_safety.py`. It verifies the existing V1.1 HEX and BIN hashes and creates a separate candidate in `build-safety`. Pass `--rebuild-base` to rebuild the archived Intel V1.1 source with ASEM-51 into `build-safety/_baseline` first. Neither build path changes the original candidate under `build`.
 
 - `PROG`, `FPROG`, `PGM`, and the legacy EPROM programming user entry are rejected before voltage, pulse or bus GPIO activity. The old hardware programming body is removed; the shared software FP zero and common ROM lookup error entry are preserved.

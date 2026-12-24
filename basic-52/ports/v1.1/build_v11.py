@@ -102,10 +102,10 @@ def build(root, out):
     paths = {
         "rom_source": root / "vendor/basic52-v1.1.asm",
         "native_rom": out / "basic52-v1.1-original.hex",
-        "working_v12": root / "build/basic_final.bin",
-        "working_hooks": root / "build/hooks.ihx",
-        "working_usb": root / "build/usb_bridge.ihx",
-        "working_map": root / "build/usb_bridge.map",
+        "working_v12": root / "build-inputs/v1.2a-pre-clock-rom.input",
+        "working_hooks": root / "build-inputs/usb-hooks-ihex.input",
+        "working_usb": root / "build-inputs/usb-bridge-ihex.input",
+        "working_map": root / "build-inputs/usb-bridge-map.input",
     }
     verified(paths["rom_source"], ROM_SHA)
     baseline = verified(paths["working_v12"], V12_SHA)

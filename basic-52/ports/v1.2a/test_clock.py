@@ -15,9 +15,8 @@ from test_wall_clock import (armed,C_GET,clock_configuration,console_value,deliv
   ClockCPU,EA,ET0,TR0,irq_abi,transport_irq_gate,waiting)
 
 STEM="Ai8051U-BASIC52-v1.2a-USB-clock"
-BASE=ROOT/"build/basic_final.hex"
+from build_clock import BASE_BIN, baseline_hex
 NEW=HERE/"out-clock"/(STEM+".hex")
-BASE_SHA="2d1767c8739bfa5cd7b0d88f6aac71858e3ce24ae01cbed5d110b218c95b0d74"
 NEW_SHA="2c0e8e950f35ce7b95b34c98d5bcbb6cdf5f4af523b194bc88330f5ce11af577"
 
 def read(p,want):
@@ -102,7 +101,7 @@ if __name__=="__main__":
     par=argparse.ArgumentParser(description=__doc__)
     par.add_argument("--native-xtal",action="store_true")
     args=par.parse_args()
-    old(read(BASE,BASE_SHA))
+    old(load_ihex(baseline_hex(BASE_BIN.read_bytes())))
     if args.native_xtal:
         path=HERE/"out-clock-native-xtal"/(STEM+"-native-xtal.hex")
         new(read(path,"db43baf1118bb7742d83ebd376929ddd38d8c4dfee67f88c0caa61e28697545e"),native_xtal=True)

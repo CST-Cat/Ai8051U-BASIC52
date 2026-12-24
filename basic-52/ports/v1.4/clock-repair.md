@@ -1,10 +1,10 @@
 # V1.4beta4 native CLOCK / TIME repair
 
-The physically verified base image in out is left intact. Rebuild the independent clock variant on Windows:
+The pre-clock base and integration targets are build-only historical intermediates, not firmware for installation. Build the only supported V1.4 image from the BASIC-52 project root:
 
-    python -B .\build_candidate.py --wall-clock
+    python -B build_verified.py --version 1.4
 
-The output is out-clock\Ai8051U-BASIC52-v1.4beta4-USB-clock.hex, SHA-256
+The supported output is release/basic52-v1.4beta4-clock.hex, SHA-256
 34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb.
 Its original known SDK, HID transport, flash recovery, safety guards, Intel HEX checksum validation, port ABI and most interpreter commands are unchanged.
 
@@ -16,4 +16,4 @@ Timer0 uses vendor mode 0 (16-bit automatic reload), 12T and TM0PS=0. At nominal
 
 ## Acceptance
 
-The instruction harness invokes the actual machine-code ISR in both the BASIC and blocked-USB execution contexts, without simulating an OS or claiming real board timing. The actual board check is to issue TIME=0 and CLOCK 1, read two separate PRINT TIME results at least 10 seconds apart while the board waits for HID input, and compare the result difference to a monotonic host timer. Then issue CLOCK 0 and confirm the same value remains after a further wait. Repeat the core RAW HID/VT100 acceptance afterward. Hardware oscillator accuracy is not assumed from offline tests.
+The instruction harness invokes the actual machine-code ISR in both the BASIC and blocked-USB execution contexts, without simulating an OS or claiming real board timing. The separate prior physical test is recorded in [clock-verification.md](../../clock-verification.md). To repeat it on this SHA-matched corrected image, issue TIME=0 and CLOCK 1, read two separate PRINT TIME results at least 10 seconds apart while the board waits for HID input, and compare the result difference to a monotonic host timer. Then issue CLOCK 0 and confirm the same value remains after a further wait. Repeat the core RAW HID/VT100 acceptance afterward. Hardware oscillator accuracy is not assumed from offline tests.

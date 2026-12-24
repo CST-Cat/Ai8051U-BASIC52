@@ -8,9 +8,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 PINNED = {
     "upstream": (HERE / "upstream/brd2.hex", "4cd732b4167fc4335dd854ae530e1392b3a22df49d13d8a9baa5a7f4b457b809"),
-    "v12a_final": (ROOT / "build/basic_final.bin", "0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d"),
-    "old_hooks": (ROOT / "build/hooks.ihx", "af622c8c31c4e98832a3fcb29d952c1952e0b1338ae03b9fc857d9361f341c2f"),
-    "usb_bridge": (ROOT / "build/usb_bridge.ihx", "9fd9d1fc9d35b36a730a51dca5a603c39036d71e8f6e55af4cb3cdea57ddc99e"),
+    "v12a_final": (ROOT / "build-inputs/v1.2a-pre-clock-rom.input", "0e9f543294f0e5d7781c387dde8545750aeb39f01b50e1f73445df956ffc784d"),
+    "old_hooks": (ROOT / "build-inputs/usb-hooks-ihex.input", "af622c8c31c4e98832a3fcb29d952c1952e0b1338ae03b9fc857d9361f341c2f"),
+    "usb_bridge": (ROOT / "build-inputs/usb-bridge-ihex.input", "9fd9d1fc9d35b36a730a51dca5a603c39036d71e8f6e55af4cb3cdea57ddc99e"),
 }
 PATTERNS = {
     0x0000: ("reset_entry", "020391"),

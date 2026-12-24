@@ -1,11 +1,17 @@
 # Ai8051U native BASIC-52 V1.1
 
+**Only release/basic52-v1.1-clock-xtal.hex is supported for flashing.** From basic-52/, run:
+
+    python -B build_verified.py --version 1.1
+
+See [final CLOCK/XTAL repair](clock-xtal.md) and [SHA-256 manifest](../../release-manifest.json). The original and safety-only stages below are retained solely for reproducible assembly and are not valid installations.
+
 This separately built image contains the original Intel BASIC-52 V1.1 interpreter
 from vendor/basic52-v1.1.asm (D. Wulf's single-file source rendition). Its serial
 console is adapted to the USB HID bridge already proved with V1.2a. The interpreter
 runs as native 8-bit MCS-51 machine code.
 
-## Rebuild on Windows
+## Historical ROM assembly (build-only, not a release)
 
 From this directory, with Python 3.9 or later:
 
@@ -16,7 +22,7 @@ then merges the pinned V1.2a bridge/hook artifacts with the V1.1 ROM. It does no
 modify the upstream source or V1.2a firmware. See build/verification.json for
 input SHA-256 values, the independently assembled ROM map, and byte-level changes.
 
-Output:
+Build-only output (CLOCK is not corrected):
 
 - build/ai8051u-basic52-v1.1.hex
 - build/ai8051u-basic52-v1.1.bin

@@ -1,0 +1,61 @@
+{
+  "purpose": "Only these four historically tested CLOCK-corrected images are release targets. Pre-clock inputs and intermediate outputs are never release targets.",
+  "versions": {
+    "1.1": {
+      "port": "v1.1",
+      "build_steps": [
+        [
+          "build_v11.py"
+        ],
+        [
+          "build_v11_safety.py"
+        ],
+        [
+          "build_clock_v11_xtal.py"
+        ]
+      ],
+      "artifact": "build-clock-xtal/ai8051u-basic52-v1.1-safety-clock-xtal.hex",
+      "release": "basic52-v1.1-clock-xtal.hex",
+      "sha256": "5b3438ad0f5979e32ff96a7d8dfd938f74d2e0a75978c0e71ab9b5c0416fe19c"
+    },
+    "1.2a": {
+      "port": "v1.2a",
+      "build_steps": [
+        [
+          "build_clock.py",
+          "--native-xtal"
+        ]
+      ],
+      "artifact": "out-clock-native-xtal/Ai8051U-BASIC52-v1.2a-USB-clock-native-xtal.hex",
+      "release": "basic52-v1.2a-clock-native-xtal.hex",
+      "sha256": "db43baf1118bb7742d83ebd376929ddd38d8c4dfee67f88c0caa61e28697545e"
+    },
+    "1.31": {
+      "port": "v1.31",
+      "build_steps": [
+        [
+          "build_v131.py",
+          "--reassemble-original"
+        ],
+        [
+          "build_clock_v131.py"
+        ]
+      ],
+      "artifact": "out-clock/Ai8051U-BASIC52-v1.31-USB-clock.hex",
+      "release": "basic52-v1.31-clock.hex",
+      "sha256": "9e86aa0413d7bde2f9feaf7ddb1fd548b8981fd73beb647bcfeb48e4853c83c7"
+    },
+    "1.4": {
+      "port": "v1.4",
+      "build_steps": [
+        [
+          "build_candidate.py",
+          "--wall-clock"
+        ]
+      ],
+      "artifact": "out-clock/Ai8051U-BASIC52-v1.4beta4-USB-clock.hex",
+      "release": "basic52-v1.4beta4-clock.hex",
+      "sha256": "34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb"
+    }
+  }
+}

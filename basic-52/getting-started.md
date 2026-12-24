@@ -1,124 +1,79 @@
-# BASIC-52: build and use
+# BASIC-52: verified clock builds and usage
 
-## BASIC-52 快速开始 / Quick start (V1.4 beta4)
+**硬件：STC Ai8051U-34K64。** Windows + Python 3 + 原厂 AiCube-ISP；一根 USB 数据线。
 
-**硬件：STC Ai8051U-34K64。** Windows 11 + 原厂 AiCube-ISP + Python 3；一根支持数据的 USB 线。已经烧录时直接进入步骤 3，不需要重新烧录。
+只使用下表四份已经真机验证过的 **CLOCK/TIME 修正版**。此前未修复的镜像在 USB 等待期间漏计 Timer0 中断，不是有效的发布版或恢复版。旧 HEX 不再存在于当前 Git 树；构建所需的历史字节仅保留为 [不可烧录的固定输入](build-inputs/input-provenance.md)。
 
-### 1. 构建 V1.4 时钟修正版
+## 1. 准备构建输入
 
-```powershell
-git clone https://github.com/CST-Cat/Ai8051U-Interpreters.git
-cd Ai8051U-Interpreters/basic-52
-New-Item -ItemType Directory -Force ports/v1.4/upstream,ports/tools/asem5113
-Invoke-WebRequest 'https://www.efton.sk/basic/brd2.hex' -OutFile ports/v1.4/upstream/brd2.hex
-Get-FileHash ports/v1.4/upstream/brd2.hex -Algorithm SHA256
-```
+在 Windows 的 PowerShell：
 
-原作者 HEX 的 SHA-256 必须是 `4cd732b4167fc4335dd854ae530e1392b3a22df49d13d8a9baa5a7f4b457b809`。**这是 AT89C51RD2 原件，不要直接烧入 Ai8051U。**
+    git clone https://github.com/CST-Cat/Ai8051U-Interpreters.git
+    cd Ai8051U-Interpreters/basic-52
 
-从 [ASEM-51 官方网站](https://plit.de/asem-51/) 获取 1.3 Windows 版（[ZIP](https://plit.de/asem-51/asem5113.zip)，MD5 `3747fd51813e7d88efd7258413807a40`），解压使 `ports/tools/asem5113/ASEMW.EXE` 存在。basic-52/ 目录 `build/basic_final.bin`、`build/hooks.ihx`、`build/usb_bridge.ihx` 是构建所需的已知基线。脚本会校验输入哈希，如不符直接停止。
+安装 [ASEM-51 V1.3 Windows 版](https://plit.de/asem-51/)（[ZIP](https://plit.de/asem-51/asem5113.zip)，MD5 3747fd51813e7d88efd7258413807a40），解压使 ports/tools/asem5113/ASEMW.EXE 存在。按构建的 BASIC 版本取得对应的原始输入：
 
-```powershell
-cd ports/v1.4
-py -3 -B build_candidate.py --wall-clock
-Get-FileHash out-clock/Ai8051U-BASIC52-v1.4beta4-USB-clock.hex
-py -3 -B test_wall_clock.py
-```
+| 版本 | 合法获取原始输入并放置于此目录 |
+|---|---|
+| V1.1 | [D. Wulf 合并后的 Intel V1.1 代码](https://www.dos4ever.com/8031board/version_1p1_edited_assembler.asm) -> vendor/basic52-v1.1.asm；SHA-256 4e5e01daa533119f4f7d153cc65d08b6ebdd849285513c3e342823a30b0d4065 |
+| V1.2a | 复用 build-inputs/ 中固定字节，不需要另下载旧 HEX |
+| V1.31 | [原作者汇编](https://www.dos4ever.com/8031board/version_1p3_assembler.asm) -> ports/v1.31/upstream/basic52-v131.asm；[原始 HEX](https://www.dos4ever.com/8031board/version_1p3_hex.HEX) -> ports/v1.31/upstream/basic52-v131.hex；[扩展 ZIP](https://www.dos4ever.com/8031board/i2csfr.zip) -> ports/v1.31/upstream/i2csfr.zip。固定 SHA 见 build_v131.py |
+| V1.4 beta4 | [AT89C51RD2 原始 HEX](https://www.efton.sk/basic/brd2.hex) -> ports/v1.4/upstream/brd2.hex；SHA-256 4cd732b4167fc4335dd854ae530e1392b3a22df49d13d8a9baa5a7f4b457b809 |
 
-应得到 SHA-256 `34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb`。若输出不同，不要烧录。
+四个原始解释器/SDK 资料按各自授权使用。**上游 ROM 仅供构建，不可直接烧入 Ai8051U。**
 
-### 2. 用 AiCube-ISP 烧录
+## 2. 构建经过真机验证的发布镜像
 
-- 从 [STC 官网](https://www.stcai.com/) 获取 AiCube-ISP；选择 AI8051U-34K64、HID1 USB-Writer。
-- CPU 为 8-Bit、用户 IRC 40 MHz；不擦除系统引导程序、不改芯片保护位。保留 1 KiB EEPROM，并确认下次下载时不擦除用户 EEPROM。
-- 打开上一步生成的 `out-clock/Ai8051U-BASIC52-v1.4beta4-USB-clock.hex`，点击下载/编程。等官方工具成功后板子重新枚举为 USB HID。
-- 以前烧录的 V1.2a 仍可用 [独立的原版恢复文件](build/basic_final.hex)。
+    python -B build_verified.py
 
-### 3. 运行板上的 BASIC
+只构建一款：
 
-回到克隆仓库中的 basic-52/ 目录：
+    python -B build_verified.py --version 1.4
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\basic.ps1 -NativeEditor
-```
+脚本按固定顺序重建、校验每一份 HEX 的历史真机 SHA-256，且仅将准确匹配的修复版收集到 release/。不访问 USB、不开烧录软件。所有其他构建中间产物都不是发布版。
 
-预期看到 `*MCS-51(tm) BASIC V1.4.beta4/RD2*` 和 `READY`。解释器在 MCU 上运行；主机仅是 USB 文本终端。
+| 版本 | 仅可使用的 release/ 文件 | SHA-256 |
+|---|---|---|
+| V1.1 | basic52-v1.1-clock-xtal.hex | 5b3438ad0f5979e32ff96a7d8dfd938f74d2e0a75978c0e71ab9b5c0416fe19c |
+| V1.2a | basic52-v1.2a-clock-native-xtal.hex | db43baf1118bb7742d83ebd376929ddd38d8c4dfee67f88c0caa61e28697545e |
+| V1.31 | basic52-v1.31-clock.hex | 9e86aa0413d7bde2f9feaf7ddb1fd548b8981fd73beb647bcfeb48e4853c83c7 |
+| V1.4 beta4 | basic52-v1.4beta4-clock.hex | 34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb |
 
-```basic
-NEW
-10 FOR I=1 TO 5
-20 PRINT I,I*I
-30 NEXT I
-40 END
-LIST
-RUN
-```
+完整哈希、构建顺序与源路径见 [release-manifest.json](release-manifest.json)。只有这四份文件是受支持的固件；不要把旧 HEX 改名后使用。
 
-应依次输出平方 1、4、9、16、25。最后输入 `NEW` 可以清空测试程序。
+## 3. 烧录与终端
 
-输入 `30.` 并回车召回已存储的第30行，可用左右方向键、插入、Backspace 和 Delete 编辑，再回车提交；输入 `.exit` 或 Ctrl-D 退出。Mac/Linux 用户可 SSH 到 Windows USB 主机，详见 [原生编辑终端](native-editor.md)。普通 V1.1／V1.31 使用默认 `basic.ps1`，不带 NativeEditor 参数。
+使用 [STC 原厂 AiCube-ISP](https://www.stcai.com/)，选择 AI8051U-34K64、HID1 USB-Writer、8-Bit、40 MHz。保留厂商引导程序、1 KiB EEPROM，并确认不擦除 EEPROM。选择 release/ 中经上表 SHA-256 确认的修复版，再进行烧录；已安装者无需重复写入。
 
-### 4. 其他版本
-
-- V1.1: [安全重建与烧录](ports/v1.1/safety-variant.md)。
-- V1.31: [原版来源、重建与烧录](ports/v1.31/build-and-test.md)。原作者文件从文档中的链接分别取得；将basic-52/ 目录 build 中的基本镜像、hooks.ihx、usb_bridge.ihx、usb_bridge.map 复制到 ports/v1.31/inputs。
-- V1.4: [完整移植说明](ports/v1.4/build-and-test.md)、[计时修正](ports/v1.4/clock-repair.md) 与 [原生 HID 真机验收](ports/v1.4/hid-acceptance.md)。
-
-注意：旧版 EPROM/IAP 烧写及不兼容的硬件寄存器命令有意禁用，普通 BASIC 程序无需调用它们。
-
-**All four versions now have independent CLOCK/TIME repairs with real-board acceptance.** See [clock verification](clock-verification.md) for measured before/after errors, final firmware hashes, build commands and reproducible tests. Use the clock-fix builds rather than the previous original images for timekeeping.
-
-## Native versions (real-board acceptance)
-
-| Version | Build documentation | Verified hardware |
-| --- | --- | --- |
-| V1.1 | [port and safety build](ports/v1.1/safety-variant.md) | Banner, PRINT, FOR/NEXT, LIST/RUN/NEW |
-| V1.2a | [original release firmware](build/basic_final.hex) | Banner, arithmetic, programs, USB |
-| V1.31 | [port](ports/v1.31/build-and-test.md) | Banner, arithmetic, arrays, branches/subroutines, LIST/RUN/NEW |
-| V1.4 beta4 | [port](ports/v1.4/build-and-test.md), [clock repair](ports/v1.4/clock-repair.md) | 18 physical HID checks including numbered-line recall, native VT100 insertion and deletion; DATA/READ; CLOCK/TIME |
-
-V1.4 clock variant is the latest tested BASIC-52 configuration (other language images are separate). Its SHA-256 is `34b87aa60d67f61b7a82f3c544f6c10ab6fa9198da5cdca346d3de2c751858eb`. Real timing: 11.352 seconds elapsed vs 11.380 seconds on the MCU, with CLOCK 0 freezing the value; repeat HID acceptance 18/18. The firmware preserves the factory ISP and disables incompatible legacy hardware-writing operations.
-
-See [native editor](native-editor.md) for the optional Windows/SSH VT100 mode. Old default console remains compatible.
-
-This public update contains the port/build code, test harnesses, acceptance records and original-source acquisition references. Third-party binaries, vendor tools, original ROMs and private raw device logs are deliberately not republished; obtain original inputs from their respective authors and verify the pinned hashes before rebuilding.
-
-## Historical V1.2a recovery and usage
-
-Use the official [AiCube-ISP](https://www.stcai.com/) to flash [basic_final.hex](build/basic_final.hex) in 8-Bit mode, user IRC 40 MHz, USB HID interface. Preserve the system bootloader.
-
-On Windows with Python 3, from this directory:
+在 basic-52/ 目录：
 
     powershell -NoProfile -ExecutionPolicy Bypass -File .\basic.ps1
 
-Enter BASIC commands:
+对 V1.4 beta4，可用原生编辑器：
 
-    PRINT 2+3
-    PRINT 7*8
-    10 PRINT 42
-    20 END
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\basic.ps1 -NativeEditor
+
+输入：
+
+    NEW
+    10 FOR I=1 TO 5
+    20 PRINT I,I*I
+    30 NEXT I
+    40 END
     LIST
     RUN
-    NEW
 
-Exit the console using .exit. The interpreter runs on the actual MCU; the Python script only performs USB HID I/O.
+输出平方 1、4、9、16、25。输入 NEW 可清空程序，输入 .exit 退出终端。V1.4 beta4 的行编辑、VT100 键和 SSH 说明见 [native-editor.md](native-editor.md)。旧版 EEPROM/IAP 与不兼容硬件命令按设计禁用。
 
-## Historical V1.2a verification
+## 4. 验证及版本技术说明
 
-Real Ai8051U-34K64 board: USB enumeration, automatic ISP entry, programming, BASIC READY, both arithmetic examples, LIST, RUN, NEW, and remote SSH interactive use passed. PRINT 123+456 returned 579.
+[四版本 CLOCK/TIME 真机验证](clock-verification.md)记录了每一版独立的实际计时修复，含原版负对照与 CLOCK 0 冻结测试。V1.4 beta4 修复版在此前的真实 USB 板验中通过 18/18 项；旧版本的计时缺陷不作为恢复方案。
 
-SHA-256 of final HEX: 2d1767c8739bfa5cd7b0d88f6aac71858e3ce24ae01cbed5d110b218c95b0d74
-
-## Reproduce the historical V1.2a firmware
-
-From the included merged baseline:
-
-    python src/patch_wait.py
-    python src/patch_iram.py
-    python src/patch_final.py
-
-The USB report completion wait, external ROM header bypass, and foreground ICLR RETI-to-RET correction resolve the actual startup failures. Source code for the bridge, hooks and merge is included. Full compilation also requires SDCC, the original BASIC V1.2a HEX from the [8031 board project](https://www.dos4ever.com/8031board/8031board.html), and the [official STC USB SDK](https://www.stcai.com/khs), obtained separately. Legacy EPROM operations and hardware timing peripherals are not validated on this target.
+- V1.1: [build-and-test](ports/v1.1/build-and-test.md) · [CLOCK/XTAL 最终修正](ports/v1.1/clock-xtal.md)
+- V1.2a: [build-and-test](ports/v1.2a/build-and-test.md)
+- V1.31: [build-and-test](ports/v1.31/build-and-test.md) · [CLOCK 修正](ports/v1.31/clock-repair.md)
+- V1.4: [build-and-test](ports/v1.4/build-and-test.md) · [CLOCK 修正](ports/v1.4/clock-repair.md) · [HID 验收](ports/v1.4/hid-acceptance.md)
 
 Credits: Intel MCS BASIC-52, [SuperBASIC52](https://github.com/sittisaks/superbasic52), [CH552/CH551 BASIC-52](https://github.com/mit41301/BASIC-52_CH552T_CH551G), and STC. Third-party components retain their original terms.
- 
+
 [Project navigation](../README.md).

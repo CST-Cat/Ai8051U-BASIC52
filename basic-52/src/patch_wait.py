@@ -17,4 +17,4 @@ for a in range(0,len(b),16):
  lines.append(':'+(r+bytes([-sum(r)&255])).hex().upper())
 lines.append(':00000001FF')
 (root/'build'/'basic_wait.hex').write_text('\n'.join(lines)+'\n')
-print('WAIT patch',len(b),hex(sum(b)&0xffff))
+print('BUILD-ONLY WAIT patch; do not flash',len(b),hex(sum(b)&0xffff))

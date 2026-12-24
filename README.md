@@ -6,13 +6,13 @@ Historical BASIC-52 and C dialect interpreters, running native 8-bit MCS-51 mach
 
 | Interpreter | Verified version / scope | Build and test guide |
 |---|---|---|
-| BASIC-52 | V1.1, native CLOCK / XTAL | [V1.1](basic-52/ports/v1.1/build-and-test.md) · [clock fix](basic-52/ports/v1.1/clock-xtal.md) |
+| BASIC-52 | V1.1, native CLOCK / XTAL | [V1.1](basic-52/ports/v1.1/build-and-test.md) 路 [clock fix](basic-52/ports/v1.1/clock-xtal.md) |
 | BASIC-52 | V1.2a, native CLOCK / XTAL | [V1.2a](basic-52/ports/v1.2a/build-and-test.md) |
-| BASIC-52 | V1.31, CLOCK fix | [V1.31](basic-52/ports/v1.31/build-and-test.md) · [clock fix](basic-52/ports/v1.31/clock-repair.md) |
-| BASIC-52 | V1.4 beta4, CLOCK fix and native editor | [V1.4](basic-52/ports/v1.4/build-and-test.md) · [clock fix](basic-52/ports/v1.4/clock-repair.md) |
-| Little C | Herbert Schildt (1989), 29/29 test groups | [C build guide](c-interpreters/build-and-test.md) · [test report](c-interpreters/little-c/tests/results.json) |
-| tiny-c | Gibson/Guthery (1978), 34/34 core + complete Piranha Fish + three manual groups on v0.2 | [C build guide](c-interpreters/build-and-test.md) · [test report](c-interpreters/tiny-c/tests/results.json) |
-| ci0 | Hatada/Fukuno, 19/19 test groups | [C build guide](c-interpreters/build-and-test.md) · [test report](c-interpreters/ci0/tests/results.json) |
+| BASIC-52 | V1.31, CLOCK fix | [V1.31](basic-52/ports/v1.31/build-and-test.md) 路 [clock fix](basic-52/ports/v1.31/clock-repair.md) |
+| BASIC-52 | V1.4 beta4, CLOCK fix and native editor | [V1.4](basic-52/ports/v1.4/build-and-test.md) 路 [clock fix](basic-52/ports/v1.4/clock-repair.md) |
+| Little C | Herbert Schildt (1989), 29/29 test groups | [C build guide](c-interpreters/build-and-test.md) 路 [test report](c-interpreters/little-c/tests/results.json) |
+| tiny-c | Gibson/Guthery (1978), 34/34 core + complete Piranha Fish + three manual groups on v0.2 | [C build guide](c-interpreters/build-and-test.md) 路 [test report](c-interpreters/tiny-c/tests/results.json) |
+| ci0 | Hatada/Fukuno, 19/19 test groups | [C build guide](c-interpreters/build-and-test.md) 路 [test report](c-interpreters/ci0/tests/results.json) |
 
 ## Quick start
 
@@ -21,8 +21,16 @@ Clone into a new directory:
     git clone https://github.com/CST-Cat/Ai8051U-Interpreters.git
     cd Ai8051U-Interpreters
 
-- **BASIC:** [Build and flash guide](basic-52/getting-started.md), [clock verification](basic-52/clock-verification.md), [native editor](basic-52/native-editor.md).
+- **BASIC:** [Build and flash guide](basic-52/getting-started.md), [four verified release hashes](basic-52/release-manifest.json), [clock verification](basic-52/clock-verification.md), [native editor](basic-52/native-editor.md).
 - **C:** [Build and launch instructions](c-interpreters/build-and-test.md), [qualification scope](c-interpreters/test-scope.md), [source provenance](c-interpreters/source-manifest.json).
+
+To build only the four supported CLOCK-corrected BASIC releases (after obtaining the pinned original inputs):
+
+    cd basic-52
+    python -B build_verified.py
+    cd ..
+
+Only SHA-matched files under basic-52/release/ are BASIC installation targets. Pre-clock ROM bytes are build-only inputs with no flashable extension; outdated HEX/BIN releases are absent from the current tree. Do not flash intermediate images.
 
 With the corresponding firmware already running, launch the Windows HID console from the repository root:
 

@@ -16,4 +16,4 @@ for a in range(0,len(b),16):
  rows.append(':'+(r+bytes([-sum(r)&255])).hex().upper())
 rows.append(':00000001FF')
 (root/'build'/'basic_iram.hex').write_text('\n'.join(rows)+'\n')
-print('internal memory patch',len(b))
+print('BUILD-ONLY internal memory patch; do not flash',len(b))
