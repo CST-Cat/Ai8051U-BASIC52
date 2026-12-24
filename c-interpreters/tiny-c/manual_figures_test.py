@@ -79,13 +79,13 @@ def physical():
  devs=[d.strip() for d in devs if 'VID_34BF&PID_FF01' in d]
  assert len(devs)==1,devs
  sys.argv.insert(1,r'\\?\\'[:-1]+devs[0].replace('\\','#')+'#{4d1e55b2-f16f-11cf-88cb-001111000030}')
- import hidio
+ import hid_io
  def exchange(s,t=20):
   raw=(s+'\r').encode('ascii')
-  for i in range(0,len(raw),63):hidio.send(raw[i:i+63])
+  for i in range(0,len(raw),63):hid_io.send(raw[i:i+63])
   end=time.monotonic()+t;v=b''
   while time.monotonic()<end:
-   v+=hidio.recv()
+   v+=hid_io.recv()
    if v.endswith(b'tc> '):return v[:-4].decode('ascii','backslashreplace')
   raise TimeoutError(repr(v[-200:]))
  results=[]
@@ -102,6 +102,6 @@ def physical():
    (o/'manual-figures-physical.json').write_text(json.dumps(results,indent=2))
   if not all(x['passed'] for x in results):raise SystemExit(1)
   exchange(':new')
- finally:hidio.k.CloseHandle(hidio.h)
+ finally:hid_io.k.CloseHandle(hid_io.h)
 if __name__=='__main__':
  (physical if '--physical' in sys.argv else off)()

@@ -6,3 +6,10 @@
 **/*.ihx
 **/*.exe
 **/*.log
+
+# Generated guest build intermediates (never commit upstream-derived source)
+/little-c/little-port.c
+/tiny-c/data.inc
+/tiny-c/stdio.inc
+/tiny-c/target.h
+/ci0/ci0_port.c

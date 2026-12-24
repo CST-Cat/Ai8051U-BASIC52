@@ -5,7 +5,7 @@ base=Path(os.environ['AI8051U_BASIC52']);tools=Path(os.environ['SDCC_BIN'])
 os.environ['PATH']=str(tools)+os.pathsep+os.environ['PATH']
 def go(args,cwd=out):subprocess.run(args,cwd=cwd,check=True)
 (r/'stdio.inc').write_text('\n'.join(json.dumps(z.strip()+'\r') for z in (r/'stdio.tc').read_text().splitlines() if z and not z.startswith('/*')));go([sys.executable,'lower.py','--prepare'],r)
-p=(r.parent/'shared/usb-template.c').read_text().replace('static unsigned char getch(void)','unsigned char inputio(void)').replace('getch()','inputio()')
+p=(r.parent/'shared/usb_template.c').read_text().replace('static unsigned char getch(void)','unsigned char inputio(void)').replace('getch()','inputio()')
 p=p.replace('void main(void){','unsigned char readyio(void){if(!bUsbOutReady)return 0;if(rp)return UsbOutBuffer[rp];return UsbOutBuffer[0]?UsbOutBuffer[1]:0;}\nvoid main(void){')
 # A synchronous input read must flush all pending board output before blocking.
 p=p.replace('unsigned char inputio(void){','unsigned char inputio(void){flushusb();')

@@ -1,6 +1,6 @@
 # Ai8051U 原生 BASIC-52 V1.4 beta4 USB HID 验收
 
-在 Windows `D:\Ai8051U-BASIC52\ports\v1.4` 运行。该工具独立于原 `win_basic.py` 和 `basic.ps1`，不需第三方 Python 包。
+在 Windows `D:\Ai8051U-Interpreters\basic-52\ports\v1.4` 运行。该工具独立于原 `win_basic.py` 和 `basic.ps1`，不需第三方 Python 包。
 
 ## 默认离线，不打开 HID
 

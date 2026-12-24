@@ -4,7 +4,7 @@
 
 ## 重建与产物
 
-在 Windows 的 `D:\Ai8051U-BASIC52\ports\v1.31` 执行：
+在 Windows 的 `D:\Ai8051U-Interpreters\basic-52\ports\v1.31` 执行：
 
 ```powershell
 py -3 .\build_v131.py --reassemble-original

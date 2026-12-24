@@ -5,13 +5,13 @@ devs=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command',r"""
 devs=[v.strip() for v in devs if 'VID_34BF&PID_FF01' in v]
 assert len(devs)==1,devs
 sys.argv.insert(1,r'\\?\\'[:-1]+devs[0].replace('\\','#')+'#{4d1e55b2-f16f-11cf-88cb-001111000030}')
-import hidio
+import hid_io
 def exchange(s,t=20):
  raw=(s+'\r').encode('ascii')
- for i in range(0,len(raw),63):hidio.send(raw[i:i+63])
+ for i in range(0,len(raw),63):hid_io.send(raw[i:i+63])
  until=time.monotonic()+t; out=b''
  while time.monotonic()<until:
-  out+=hidio.recv()
+  out+=hid_io.recv()
   if out.endswith(b'tc> '):return out[:-4].decode('ascii','backslashreplace')
  raise TimeoutError(repr(out[-200:]))
 def load(s):
@@ -46,4 +46,4 @@ try:
  print('PIRANHA_PHYSICAL',ok,repr(actual[-500:]),flush=True)
  assert ok
  exchange(':new')
-finally:hidio.k.CloseHandle(hidio.h)
+finally:hid_io.k.CloseHandle(hid_io.h)

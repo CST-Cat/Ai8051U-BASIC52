@@ -2,7 +2,7 @@
 
 板验过的原版 `out\Ai8051U-BASIC52-v1.31-USB.hex` 保持原样。原版每次进入 USB SDK 都执行 `IE=0`，之后只开 EA 和 EUSB；因此板子停在 USB GET 等待用户输入期间，即使启用 `CLOCK 1` 也没有 ET0，不能把原 `TIME` 当成实际经过时间。原来的 ISR 使用 BASIC 固定 IRAM 47H–49H，不宜仅在 SDK 期间打开它。
 
-在 Windows `D:\Ai8051U-BASIC52\ports\v1.31` 重建独立候选：
+在 Windows `D:\Ai8051U-Interpreters\basic-52\ports\v1.31` 重建独立候选：
 
 ```powershell
 py -3 -B .\build_clock_v131.py

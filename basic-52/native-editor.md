@@ -2,13 +2,13 @@
 
 此独立选项把键直接送进 Ai8051U 的 USB HID，屏幕内容和编辑回显由板上 BASIC 产生。不会替换固件、旧终端模式或 Mac 的 `basic` 别名。适用于已经运行 V1.4 beta4 的板；V1.31 继续用原来的 `basic`。
 
-Windows：
+Windows（示例路径请换成实际 BASIC-52 工程位置；原独立安装路径仍然可用）：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\Ai8051U-BASIC52\basic.ps1 -NativeEditor
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\Ai8051U-Interpreters\basic-52\basic.ps1 -NativeEditor
 ```
 
-Mac 通过 SSH，一次性使用，不修改别名或配置：
+Mac 在已有 tmux 窗口内通过 SSH，一次性使用，不修改别名或配置：
 
 ```zsh
 (
@@ -18,7 +18,7 @@ Mac 通过 SSH，一次性使用，不修改别名或配置：
   trap 'exit 143' TERM
   stty raw -echo </dev/tty || exit
   ssh -T -o BatchMode=yes windows-user@windows-tailnet-host \
-    'powershell -NoProfile -ExecutionPolicy Bypass -File D:\Ai8051U-BASIC52\basic.ps1 -NativeEditor'
+    'powershell -NoProfile -ExecutionPolicy Bypass -File D:\Ai8051U-Interpreters\basic-52\basic.ps1 -NativeEditor'
 )
 ```
 
@@ -31,6 +31,6 @@ Mac 通过 SSH，一次性使用，不修改别名或配置：
 离线验收（不开 HID）：
 
 ```powershell
-cd D:\Ai8051U-BASIC52
+cd D:\Ai8051U-Interpreters\basic-52
 python -B .\src\test_native_basic_editor.py
 ```

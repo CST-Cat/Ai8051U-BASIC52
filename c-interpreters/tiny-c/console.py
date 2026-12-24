@@ -1,16 +1,16 @@
 """Direct physical Ai8051U USB HID client. Host never interprets tiny-c."""
 from pathlib import Path
 import sys,time,json
-import hidio
+import hid_io
 from cases import cases,test
 r=Path(__file__).resolve().parent; prompt=b'tc> '
 def line(s,timeout=16):
  if '\n' in s:raise ValueError('One source line at a time.')
  b=s.encode('ascii')+b'\r'
- for i in range(0,len(b),63):hidio.send(b[i:i+63])
+ for i in range(0,len(b),63):hid_io.send(b[i:i+63])
  answer=b'';until=time.monotonic()+timeout
  while time.monotonic()<until:
-  answer+=hidio.recv()
+  answer+=hid_io.recv()
   if answer.endswith(prompt):return answer.decode('ascii','backslashreplace')
  raise TimeoutError(repr(answer))
 def identify():
@@ -37,7 +37,7 @@ try:
   done=threading.Event()
   def output():
    while not done.is_set():
-    chunk=hidio.recv()
+    chunk=hid_io.recv()
     if chunk:sys.stdout.buffer.write(chunk);sys.stdout.buffer.flush()
   th=threading.Thread(target=output,daemon=True);th.start()
   try:
@@ -45,6 +45,6 @@ try:
     s=s.rstrip('\r\n')
     if s=='.exit':break
     b=s.encode('ascii')+b'\r'
-    for i in range(0,len(b),63):hidio.send(b[i:i+63])
+    for i in range(0,len(b),63):hid_io.send(b[i:i+63])
   finally:done.set();th.join(1)
-finally:hidio.k.CloseHandle(hidio.h)
+finally:hid_io.k.CloseHandle(hid_io.h)

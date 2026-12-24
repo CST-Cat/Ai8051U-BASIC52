@@ -99,5 +99,5 @@ for n,(fields,b) in defs.items():
  h+='case M_'+n+':switch(fr->pc){'+''.join('case '+str(i)+':goto '+l+';'for i,l in enumerate(labels,1))+'}'+b+'\ngoto done;\n'
 h+='''}sntx_err(SYNTAX);
 done:nextfr=offset;if(!nextfr)return;offset=fr->prev;fr=(X struct frame*)(arena.bytes+offset);goto dispatch;}\n'''
-stub=(p/'engine-head.inc').read_text();lexer=(p/'lex.inc').read_text();tail=(p/'shell.inc').read_text()
+stub=(p/'engine_head.inc').read_text();lexer=(p/'lex.inc').read_text();tail=(p/'shell.inc').read_text()
 (p/'little-port.c').write_text(stub+'\n'+lexer+'\n'+h+'\n'+tail,encoding='ascii')

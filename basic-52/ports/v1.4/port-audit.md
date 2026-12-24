@@ -12,11 +12,11 @@ Jan Waclawek's November 2006 AT89C51RD2/ED2 single-chip port, from Intel V1.1 (n
 - Author only provides the port HEX, not v1.4 assembly text; “sources” links to the antecedent Intel BASIC. Original download is reportware; do not assume redistribution rights. Keep the original confined to this project and preserve its author/identity.
 
 Run in Windows PowerShell with Python 3.9+ (does not modify inputs, flash anything, or require a board):
-    python D:\Ai8051U-BASIC52\ports\v1.4\audit.py
+    python D:\Ai8051U-Interpreters\basic-52\ports\v1.4\audit.py
 The workspace also has one audit.json output; rerunning validates all sources and prints it to stdout.
 
 For a byte-by-byte review diff, run:
-    python -B D:\Ai8051U-BASIC52\ports\v1.4\port_plan.py
+    python -B D:\Ai8051U-Interpreters\basic-52\ports\v1.4\port_plan.py
 port_plan.json is the checked output: 66 independently bounded review operations, 4,118 statically reached instruction starts, and all 49 original AUXR1 switch sites confirmed after seeding the original dispatch tables. The two remaining computed dispatch points (0A76, 6D55) are not a proof of runtime coverage. The script only emits JSON and never creates an Intel HEX or executable firmware image.
 
 The diff implements the pointer-switch strategy as a reviewable transformation: before/after bytes, ACALL page checks, blocked reclaimed block entry checks, original EEPROM and boot-ROM IAP removal, and a first set of disabled hardware tokens. USB reset/startup and vector replacement are deliberately absent; this is not a firmware candidate for flashing. In particular, physical 00CB overwrites bytes of live table entries beginning 00CA and 00CC, so address producers 6D47 and 1231 must be audited along with any remaining base-zero lookups. IRQ-enabling SFR and command paths must be closed before the legacy interpreter and SDK may safely share internal RAM. Allowing XBY to write 7000-7FFF would also expose bridge state, so guard XRAM bounds in both read and write paths.
@@ -35,4 +35,4 @@ The diff implements the pointer-switch strategy as a reviewable transformation: 
 - For the two pointer interfaces see Microchip AT89C51RD2 official manual section 8 https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/doc4235.pdf and Ai8051U official manual section 2.37 and DPS register description https://www.stcaimcu.com/data/download/Datasheet/AI8051U.pdf (also STC8H section 29 https://www.stcmicro.com/datasheet/STC8H-221114.pdf for precise SEL instruction semantics).
 - An assembler does not turn the released HEX into genuine v1.4 source. A real source-based port or byte-patched candidate must pass strict patch assertions, full relevant control-flow review and selected real-board interactive acceptance (banner, PRINT, LIST/RUN, line editing, disabled hardware commands, recovery), only when separately authorized. Static verification here verifies provenance, region ownership, specific signatures and conservative traversal only.
 
-See REVIEW-FLOW.md for exact computed-dispatch and IRQ/stack blockers. Run python -B verify_primitives.py here to recheck the three helper encodings via the existing ASEM-51. This assembles only three isolated primitives and removes the temporary object; it neither emits nor runs firmware.
+See control-flow-review.md for exact computed-dispatch and IRQ/stack blockers. Run python -B verify_primitives.py here to recheck the three helper encodings via the existing ASEM-51. This assembles only three isolated primitives and removes the temporary object; it neither emits nor runs firmware.

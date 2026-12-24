@@ -1,16 +1,16 @@
 """Transport only; all source parsing, bytecode generation and VM execution occur on the board."""
 import sys,time,json,hashlib
 from pathlib import Path
-import hidio
+import hid_io
 from verify import cases,match
 import re
 root=Path(__file__).resolve().parent
 def line(txt,t=18):
  raw=txt.encode('ascii')+b'\r'
- for i in range(0,len(raw),63):hidio.send(raw[i:i+63])
+ for i in range(0,len(raw),63):hid_io.send(raw[i:i+63])
  end=time.monotonic()+t;out=bytearray()
  while time.monotonic()<end:
-  out.extend(hidio.recv())
+  out.extend(hid_io.recv())
   if out.endswith(b'ci0> '):return bytes(out[:-5]).decode('ascii').replace('\r','')
  raise TimeoutError((txt,bytes(out)))
 try:
@@ -52,4 +52,4 @@ try:
    src=raw.rstrip('\r\n')
    if src=='.exit':break
    print(line(src),end='');print('ci0> ',end='',flush=True)
-finally:hidio.k.CloseHandle(hidio.h)
+finally:hid_io.k.CloseHandle(hid_io.h)
